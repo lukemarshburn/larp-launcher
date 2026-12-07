@@ -1,6 +1,8 @@
 """End-to-end tests against an in-memory fake of Xbox Connected Storage and the broker pipe (no network)."""
 import base64
 import json
+import struct
+import zipfile
 import os
 import re
 import shutil
@@ -11,11 +13,27 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from larpsync import cloud as C, larp as L, sync as S  # noqa: E402
+from larplauncher import cloud as C, larp as L, sync as S  # noqa: E402
 
 XUID = '2535400000000001'
 SCID = '00000000-0000-0000-0000-00007952987a'
 PFN = 'TakeTwoInteractive.GTAVI_abc123'
+
+
+def asav(t, title='Mission', slot='SARC0015', pct=12.5, body=b''):
+    """A story save with a real ASAV header layout (saveinfo offsets) and an arbitrary body."""
+    b = bytearray(0x170)
+    b[:4] = b'ASAV'
+    struct.pack_into('<I', b, 4, 2)
+    struct.pack_into('<Q', b, 0x20, t)
+    enc = title.encode('utf-16-le')
+    b[0x28:0x28 + len(enc)] = enc
+    b[0x128:0x128 + len(slot)] = slot.encode()
+    struct.pack_into('<f', b, 0x158, pct)
+    return bytes(b) + body
+
+
+T0 = 1765000000          # 2025-12-06
 
 
 class FakeCloud:
@@ -110,7 +128,7 @@ class FakeBroker:
         return C.Response(201, {}, b'')
 
 
-class SyncTests(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         os.environ['LOCALAPPDATA'] = str(self.tmp / 'appdata')
@@ -122,6 +140,7 @@ class SyncTests(unittest.TestCase):
         self.cloud.put('Player', {'data': b'profile'})
         self.cloud.put('SettingsProfileSettings', {'data': b'console settings'})
         self.logs = []
+        self.writable = True
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -129,7 +148,7 @@ class SyncTests(unittest.TestCase):
     def connect(self):
         b = FakeBroker(self.cloud)
         target = C.discover(b)
-        return b, C.Storage(b, target['scid'], target['pfn'], send_direct=b.direct), {
+        return b, C.Storage(b, target['scid'], target['pfn'], send_direct=b.direct, writable=self.writable), {
             'xuid': XUID, 'scid': target['scid'], 'pfn': target['pfn']}
 
     def log(self, s):
@@ -138,6 +157,8 @@ class SyncTests(unittest.TestCase):
     def larp_saves(self):
         return L.LarpSaves(self.larp / 'data', SCID)
 
+
+class SyncTests(Base):
     def test_pull_layout_matches_larp(self):
         S.pull(self.larp, connect=self.connect, log=self.log)
         root = self.larp / 'data' / '7952987A' / 'saves' / '0009000000000001' / SCID
@@ -161,14 +182,14 @@ class SyncTests(unittest.TestCase):
         # the game on the PC saves: Larp writes a new version, as xgamesave.rs commit() does
         ls.write('SARC0015', c.display, {'Save Game Data': b'PC-PROGRESS' * 999, 'Save Game Header': b'P' * 296})
         untouched = dict(self.cloud.containers['SARC0002,savedGame'])
-        S.push(self.larp, connect=self.connect, log=self.log)
+        S.push(self.larp, testing=False, connect=self.connect, log=self.log)
         self.assertEqual(self.cloud.blobs('SARC0015'), {'Save Game Data': b'PC-PROGRESS' * 999,
                                                          'Save Game Header': b'P' * 296})
         self.assertEqual(self.cloud.containers['SARC0002,savedGame'], untouched)
         self.assertIsNone(self.cloud.lock, 'lock released')
-        self.assertIn('Nothing to push', S.push(self.larp, connect=self.connect, log=self.log))
+        self.assertIn('Nothing to push', S.push(self.larp, testing=False, connect=self.connect, log=self.log))
         # and pulling again changes nothing
-        self.assertIn('already had', S.pull(self.larp, connect=self.connect, log=self.log))
+        self.assertIn('already has', S.pull(self.larp, connect=self.connect, log=self.log))
 
     def test_pull_refuses_to_clobber_unpushed_pc_progress(self):
         S.pull(self.larp, connect=self.connect, log=self.log)
@@ -182,7 +203,7 @@ class SyncTests(unittest.TestCase):
         c = ls.containers()['SARC0015']
         self.assertEqual(c.read()['Save Game Data'], b'XBOX2' * 10)
         self.assertEqual(c.version, 3)
-        zips = list((self.tmp / 'appdata' / 'LarpXboxSync' / 'backups').glob('larp-saves-before-pull-*.zip'))
+        zips = list((self.tmp / 'appdata' / 'LarpLauncher' / 'backups').glob('larp-saves-before-pull-*.zip'))
         self.assertTrue(zips)
 
     def test_push_refuses_when_xbox_moved_on(self):
@@ -192,15 +213,16 @@ class SyncTests(unittest.TestCase):
         # the Xbox saved again after the pull (new atoms + etag)
         self.cloud.put('SARC0015', {'Save Game Data': b'XBOX2' * 10, 'Save Game Header': b'x' * 296}, 'Autosave')
         with self.assertRaises(S.NeedsConfirm):
-            S.push(self.larp, connect=self.connect, log=self.log)
+            S.push(self.larp, testing=False, connect=self.connect, log=self.log)
         self.assertEqual(self.cloud.blobs('SARC0015')['Save Game Data'], b'XBOX2' * 10)
         self.assertIsNone(self.cloud.lock)
-        S.push(self.larp, connect=self.connect, log=self.log, force=True)
+        S.push(self.larp, testing=False, connect=self.connect, log=self.log, force=True)
         self.assertEqual(self.cloud.blobs('SARC0015')['Save Game Data'], b'PC' * 10)
 
     def test_push_needs_a_pull_first(self):
+        self.larp_saves().write('SARC0015', 'Autosave', {'Save Game Data': b'PC', 'Save Game Header': b'p'})
         with self.assertRaises(S.NeedsConfirm):
-            S.push(self.larp, connect=self.connect, log=self.log)
+            S.push(self.larp, testing=False, connect=self.connect, log=self.log)
 
     def test_first_push_forced_sends_only_what_differs(self):
         # the save came in through Save Garage, then the PC played on: no pull has happened
@@ -208,7 +230,7 @@ class SyncTests(unittest.TestCase):
         ls.write('SARC0015', 'Autosave', {'Save Game Data': b'PLAYED-ON-PC', 'Save Game Header': b'q' * 296})
         ls.write('SARC0002', 'SARC0002', self.cloud.blobs('SARC0002'))          # same as the cloud
         untouched = dict(self.cloud.containers['SARC0002,savedGame'])
-        S.push(self.larp, connect=self.connect, log=self.log, force=True)
+        S.push(self.larp, testing=False, connect=self.connect, log=self.log, force=True)
         self.assertEqual(self.cloud.blobs('SARC0015')['Save Game Data'], b'PLAYED-ON-PC')
         self.assertEqual(self.cloud.containers['SARC0002,savedGame'], untouched)
         # from here on the normal cycle works without --force
@@ -242,8 +264,139 @@ class SyncTests(unittest.TestCase):
         # a push after an export pull still works (the etags from the export match the cloud)
         ls = self.larp_saves()
         ls.write('SARC0002', 'SARC0002', {'Save Game Data': b'NEW', 'Save Game Header': b'n'})
-        S.push(self.larp, connect=self.connect, log=self.log)
+        S.push(self.larp, testing=False, connect=self.connect, log=self.log)
         self.assertEqual(self.cloud.blobs('SARC0002')['Save Game Data'], b'NEW')
+
+
+class NewerAndBackupTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.cloud = FakeCloud()
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0, 'Hush Money', body=b'x1'), 'Save Game Header': b'H1'},
+                       'Autosave')
+        self.cloud.put('Player', {'data': b'profile'})
+
+    def autosave(self):
+        return self.larp_saves().containers()['SARC0015'].read()['Save Game Data']
+
+    def test_saveinfo_reads_header(self):
+        from larplauncher import saveinfo
+        i = saveinfo.read({'Save Game Data': asav(T0, 'Hush Money', 'SARC0003', 41.25)})
+        self.assertEqual((i.time, i.title, i.slot, round(i.percent, 2)), (T0, 'Hush Money', 'SARC0003', 41.25))
+        self.assertIsNone(saveinfo.read({'Save Game Data': b'not a save'}))
+        self.assertIsNone(saveinfo.read({'Save Game Data': asav(5)}).time)      # implausible time is ignored
+
+    def test_pull_stops_when_pc_copy_is_newer(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        # the cloud gets an OLDER autosave (e.g. restored on the Xbox) while the PC copy is untouched since the sync
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0 - 3600, 'Older', body=b'x0'), 'Save Game Header': b'H0'})
+        with self.assertRaises(S.NeedsConfirm) as e:
+            S.pull(self.larp, connect=self.connect, log=self.log)
+        self.assertIn('PC copy is NEWER', str(e.exception))
+        self.assertIn('Hush Money', '\n'.join(self.logs))
+
+    def test_pull_goes_ahead_when_xbox_copy_is_newer(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0 + 3600, 'Next', body=b'x2'), 'Save Game Header': b'H2'})
+        self.assertIn('SARC0015', S.pull(self.larp, connect=self.connect, log=self.log))
+        self.assertIn(b'x2', self.autosave())
+
+    def test_push_stops_when_xbox_copy_is_newer(self):
+        ls = self.larp_saves()
+        ls.write('SARC0015', 'Autosave', {'Save Game Data': asav(T0 - 60, 'Old PC', body=b'pc'), 'Save Game Header': b'P'})
+        with self.assertRaises(S.NeedsConfirm) as e:
+            S.push(self.larp, testing=False, connect=self.connect, log=self.log)
+        self.assertIn('Xbox copy is NEWER', str(e.exception))
+        self.assertIn(b'x1', self.cloud.blobs('SARC0015')['Save Game Data'])
+
+    def test_failed_backup_changes_nothing(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0 + 60, body=b'x3'), 'Save Game Header': b'H3'})
+        real = L.LarpSaves.backup
+
+        def broken(this, dest_dir, label):
+            path = real(this, dest_dir, label)
+            path.write_bytes(path.read_bytes()[:40])        # a truncated, unreadable zip
+            return path
+        L.LarpSaves.backup = broken
+        try:
+            with self.assertRaises(S.SyncError):
+                S.pull(self.larp, connect=self.connect, log=self.log)
+        finally:
+            L.LarpSaves.backup = real
+        self.assertIn(b'x1', self.autosave())
+
+    def test_restore_larp_backup_after_forced_pull(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        ls = self.larp_saves()
+        ls.write('SARC0015', 'Autosave', {'Save Game Data': asav(T0 + 99, 'PC progress', body=b'pc'),
+                                          'Save Game Header': b'P'})
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0 + 5, body=b'x4'), 'Save Game Header': b'H4'})
+        S.pull(self.larp, connect=self.connect, log=self.log, force=True)        # overwrote the PC progress
+        self.assertIn(b'x4', self.autosave())
+        zips = [p for p, kind, label in S.list_backups() if kind == 'larp' and 'before-pull' in label]
+        with self.assertRaises(S.NeedsConfirm):                                   # shows the change, then asks
+            S.restore(self.larp, zips[0], log=self.log)
+        S.restore(self.larp, zips[0], log=self.log, force=True)
+        self.assertIn(b'pc', self.autosave())
+        self.assertTrue(any('before-restore' in label for p, kind, label in S.list_backups() if kind == 'larp'))
+
+    def test_restore_cloud_backup_after_push(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        self.larp_saves().write('SARC0015', 'Autosave', {'Save Game Data': asav(T0 + 50, body=b'pushed'),
+                                                         'Save Game Header': b'P'})
+        S.push(self.larp, testing=False, connect=self.connect, log=self.log)
+        self.assertIn(b'pushed', self.cloud.blobs('SARC0015')['Save Game Data'])
+        folder = [p for p, kind, label in S.list_backups() if kind == 'cloud' and 'before-push' in label][0]
+        S.restore(self.larp, folder, testing=False, log=self.log, force=True, connect=self.connect)
+        self.assertIn(b'x1', self.cloud.blobs('SARC0015')['Save Game Data'])
+        self.assertIsNone(self.cloud.lock)
+
+    def test_backups_are_readable(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        self.larp_saves().write('SARC0015', 'Autosave', {'Save Game Data': asav(T0 + 1, body=b'p'), 'Save Game Header': b'p'})
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0 + 2, body=b'c'), 'Save Game Header': b'c'})
+        S.pull(self.larp, connect=self.connect, log=self.log, force=True)
+        for p, kind, _ in S.list_backups():
+            if kind == 'larp':
+                with zipfile.ZipFile(p) as z:
+                    self.assertIsNone(z.testzip())
+            else:
+                self.assertTrue(S.read_cloud_backup(p))
+
+
+class TestingModeTests(Base):
+    def test_push_is_refused_by_default_without_touching_the_cloud(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        self.larp_saves().write('SARC0015', 'Autosave', {'Save Game Data': b'PC', 'Save Game Header': b'p'})
+        before = len(self.cloud.requests)
+        snapshot = json.dumps(self.cloud.containers, sort_keys=True)
+        with self.assertRaises(S.TestingMode):
+            S.push(self.larp, connect=self.connect, log=self.log)                       # testing defaults to True
+        with self.assertRaises(S.TestingMode):
+            S.push(self.larp, connect=self.connect, log=self.log, force=True)           # force does not get past it
+        self.assertEqual(len(self.cloud.requests), before, 'no request may reach the cloud')
+        self.assertEqual(json.dumps(self.cloud.containers, sort_keys=True), snapshot)
+
+    def test_cloud_restore_is_refused_by_default(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        folder = [p for p, kind, _ in S.list_backups() if kind == 'cloud'][0]
+        with self.assertRaises(S.TestingMode):
+            S.restore(self.larp, folder, connect=self.connect, log=self.log, force=True)
+
+    def test_read_only_connection_refuses_writes(self):
+        self.writable = False
+        b, st, _ = self.connect()
+        for call in (lambda: st.acquire_lock(), lambda: st.upload_atom('A' * 8 + '-AAAA-AAAA-AAAA-' + 'A' * 12, b'x'),
+                     lambda: st.update({'fileName': 'SARC0015,savedGame'}, {}, '"1"'),
+                     lambda: st.release_lock(True)):
+            with self.assertRaises(C.ReadOnlyError):
+                call()
+        self.assertFalse(any(m != 'GET' for m, _ in self.cloud.requests))
+
+    def test_pull_works_on_a_read_only_connection(self):
+        self.writable = False
+        self.assertIn('Pulled', S.pull(self.larp, connect=self.connect, log=self.log))
 
 
 class MatchesReferenceImplementations(unittest.TestCase):

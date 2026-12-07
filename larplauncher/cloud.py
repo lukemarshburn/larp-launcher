@@ -1,4 +1,4 @@
-# Larp Xbox Sync - GNU GPL v3; see LICENSE.
+# Larp Launcher - GNU GPL v3; see LICENSE.
 # The Connected Storage calls (list, manifest, atom download, lock, block upload, commit, savedgames update) follow
 # Save Garage's engine/xbox_cloud/storage.py and uploads.py by LotteWS (GPL-3.0), which players tested on Xbox Series.
 """GTA VI's Xbox Connected Storage: read every save container, and replace the files of existing ones."""
@@ -110,15 +110,24 @@ def atoms_of(manifest):
     return out
 
 
+class ReadOnlyError(CloudError):
+    """A write to the Xbox cloud was attempted on a read-only connection (testing mode)."""
+
+
 class Storage:
-    def __init__(self, broker, scid, pfn, send_direct=direct):
+    def __init__(self, broker, scid, pfn, send_direct=direct, writable=False):
+        """writable=False (the default) refuses every request but GET before it is sent: locks, uploads and
+        updates can only happen on a connection opened writable, which testing mode never does."""
         if not scid.lower().endswith(GTA6_SCID_SUFFIX):
             raise CloudError('Only GTA VI cloud storage is used.')
         self.broker, self.scid, self.pfn, self.direct = broker, scid.lower(), pfn, send_direct
+        self.writable = writable
         self.root = '%s/connectedstorage/users/xuid(%s)/scids/%s' % (STORAGE, broker.xuid, self.scid)
         self.lock_ext = None
 
     def call(self, method, suffix='', *, body=None, expected=(200,), extra=None, retry=True):
+        if method != 'GET' and not self.writable:
+            raise ReadOnlyError('Blocked: %s to the Xbox cloud on a read-only connection (testing mode).' % method)
         url = self.root + suffix
         payload = json.dumps(body, separators=(',', ':')).encode() if body is not None else b''
         headers = {'x-xbl-contract-version': CONTRACT, 'accept': 'application/json, */*', 'accept-language': 'en-US',
@@ -173,7 +182,7 @@ class Storage:
     def acquire_lock(self):
         self.lock_ext = base64.b64encode(uuid.uuid4().bytes).decode()
         try:
-            self.call('PUT', '/lock?' + urlencode({'friendlyName': 'Larp Xbox Sync'}),
+            self.call('PUT', '/lock?' + urlencode({'friendlyName': 'Larp Launcher'}),
                       extra={'x-xbl-lock-ver': '1'}, expected=(200, 201), retry=False)
         except Exception:
             self.lock_ext = None
@@ -186,6 +195,8 @@ class Storage:
             self.lock_ext = None
 
     def upload_atom(self, atom_uuid, data, block_size=4 * 1024 * 1024):
+        if not self.writable:
+            raise ReadOnlyError('Blocked: upload to the Xbox cloud on a read-only connection (testing mode).')
         r = self.call('POST', '/atoms/' + atom_uuid, body={'size': len(data)}, expected=(200, 201), retry=False)
         p = r.json()
         uri = p.get('blobUri', p.get('BlobUri'))

@@ -1,58 +1,78 @@
-# Larp Xbox Sync
+# Larp Launcher
 
-A small Windows program that moves your **GTA VI** story saves between the **Xbox cloud** and **Larp** (the CNF PC build):
+A Windows launcher for **GTA VI on PC through [Larp](https://github.com/larpcity/larp)** (the CNF build), with Xbox cloud save sync built in.
 
-1. **Pull from Xbox**: downloads your cloud saves and puts them in Larp's save folder.
-2. **Play**: starts `series-x.cmd` or `series-s.cmd`.
-3. **Push to Xbox**: uploads the saves you changed on the PC back to the Xbox cloud. Your console picks them up the next time GTA VI syncs.
+Press **PLAY** and it:
+1. **Pulls** your latest save from the Xbox cloud into Larp (optional).
+2. **Starts Larp** with your settings and waits for the game to close.
+3. **Pushes** your PC progress back to the Xbox cloud (optional, and **never in testing mode**).
 
-Nothing is decrypted or converted. Larp runs the Xbox Series build of the game, so it keeps the same save containers, with the same files byte for byte, that the Xbox cloud holds. Only the folder layout differs, and the program copies the files between the two layouts.
+## Testing mode (on by default)
+While testing mode is on, **nothing is ever written to the Xbox**:
+- Pushes and Xbox-backup restores are refused before any connection is made.
+- Every Xbox cloud connection is opened read-only, so anything other than a download is blocked before it's sent.
+- An orange banner shows the mode, and the push controls are greyed out.
 
-## Before you start
+Pulling still works (it only reads from the cloud), and so does restoring a **PC** backup. Turning testing mode off takes a confirmation. It's stored in `%LOCALAPPDATA%\LarpLauncher\config.json`; if that file is missing or unreadable, testing mode counts as on.
 
-- Windows 10 or 11, with the **Xbox app** installed and signed in to the account you play GTA VI on. The program signs in through the Xbox app, the same way Save Garage's "Xbox cloud saves" does. You never type a password, and no token is stored.
-- Either install **Python 3.10+** from python.org and double-click `LarpXboxSync.cmd`,
-  or build a standalone `.exe` once with `powershell -ExecutionPolicy Bypass -File .\build_exe.ps1` (the result is in `dist\`).
-- The first time, choose your Larp folder (the one with `series-x.cmd`).
+## Game settings
+Larp's own `bin\launch.ps1` clears every `LARP_*` setting it inherits, and each Larp update replaces that file, so edits made there get lost. This launcher starts `bin\larp.exe` itself:
+- It does exactly what `launch.ps1` does: reads `game-dir.txt` and `options.ini`, sets the same folders and the same `$env:LARP_…` defaults (read from your installed `launch.ps1` each time), uses the same command line, and writes `logs\play.log`.
+- Then it adds the settings from the **Game settings** tab: resolution, borderless window, upscaler and its quality, frame generation, HDR (plus UI and peak brightness), controls, button icons, performance panel, texture detail, MFG unlocker, frame-rate cap, stream budget, intro video, and free `LARP_NAME=value` lines for anything else in Larp's `docs/environment-variables.md`.
+- "Game default" leaves a setting to the game and the F10 menu. A value set here wins over the F10 row.
+- If a future Larp version breaks this, tick **Use Larp's own series-x/s.cmd instead** (your settings are then ignored).
 
-## The routine
+The tab also has buttons for Larp's NVIDIA shader-heap fix (`larp.exe nv-profile`, which asks for admin) and lets you set the game folder (`game-dir.txt`) if it's missing.
 
-| Step | Do this first |
-|---|---|
-| Pull | On the Xbox: save, quit GTA VI to the Home screen, and wait about a minute for it to sync. |
-| Play | — |
-| Push | Quit GTA VI on the PC. If GTA VI is running on the Xbox, pushing closes it and any unsaved progress there is lost. |
+## Save sync
+Larp runs the Xbox Series build, so its save files are the same bytes as the Xbox cloud's. Nothing is decrypted or converted; only the folder layout differs.
 
-### Safety checks
-- **A pull won't overwrite PC progress you haven't pushed.** It stops and asks first. Before every pull it zips Larp's saves to `%LOCALAPPDATA%\LarpXboxSync\backups\`.
-- **A push won't overwrite Xbox progress made since your last pull.** It checks each save's cloud version tag, stops, and asks. Before writing, it downloads a full copy of your cloud saves into the same backups folder.
-- A push only replaces saves that **already exist in the cloud**, file for file. It locks your cloud storage while it writes, then reads every file back to check it. A save slot that exists only on the PC is skipped.
-- The game's settings container (`SettingsProfileSettings`) is left out unless you tick **Also copy game settings**, so console graphics settings don't land on the PC and vice versa.
-- **First run after importing with Save Garage:** if you've already played on the PC, press **Push** first and confirm. With no earlier pull, a push replaces only the cloud saves that differ from the PC ones. After that, the normal pull / play / push cycle runs without prompts.
+Before anything is overwritten, the launcher stops and asks if either check fails:
+- **Which copy is newer.** It reads the save time, mission and completion % from each copy's header and lists them side by side:
+  ```
+  SARC0015  PC:   2026-12-06 21:40, Hush Money, 41.3%
+            Xbox: 2026-12-06 18:05, Mall Rats, 39.8%
+            -> PC copy is newer
+  ```
+- **What changed since the last sync.** For example, PC progress that was never pushed, or Xbox progress made since your last pull.
 
-### Without the Xbox app (pull only)
-Download your saves with [xbox-cloud-save-downloader](https://github.com/ardax12/xbox-cloud-save-downloader) (`xbox-save-harvest.exe export --filter "Grand Theft Auto"`). Then click **Pull from an export folder...** and pick the `Grand Theft Auto VI__2035456122` folder it made. That tool is read-only, so pushing always goes through the Xbox app.
+Then it backs up the side about to change and reads the backup back to check it. If that fails, nothing is changed. After writing, every file is read back and compared.
+
+Backups are in `%LOCALAPPDATA%\LarpLauncher\backups\`. **Saves & backups → Restore a backup...** puts any of them back. It shows what would change first and backs up the current saves before restoring.
+
+Other details:
+- A push only replaces saves that already exist in the cloud, and locks your cloud storage while it writes.
+- The game's settings container is skipped unless you tick that option.
+- **Pull from an export folder...** pulls from a folder made by [xbox-cloud-save-downloader](https://github.com/ardax12/xbox-cloud-save-downloader), if you'd rather not use the Xbox app.
+
+## Setup
+- Windows 10 or 11 and a Larp install (the folder with `series-x.cmd`).
+- For Xbox sync, the **Xbox app**, signed in to the account you play GTA VI on. Sign-in goes through the Xbox app, the same way Save Garage's "Xbox cloud saves" does: no password is typed here and no token is stored.
+- To run it, either install **Python 3.10+** from python.org and double-click `LarpLauncher.cmd`, or build a standalone exe once with `powershell -ExecutionPolicy Bypass -File .\build_exe.ps1` (the result is `dist\LarpLauncher.exe`).
+
+### Before each session
+- **Pull:** on the Xbox, save, quit GTA VI to the Home screen, and wait about a minute for it to sync.
+- **Push:** GTA VI must be closed on the PC (the launcher waits for that). If GTA VI is running on the Xbox, pushing closes it there.
 
 ### Command line
 ```
-py -m larpsync pull --larp "D:\Games\Larp"
-py -m larpsync push
-py -m larpsync pull --from-export "D:\saves_output\Grand Theft Auto VI__2035456122"
+py -m larplauncher                      (opens the window)
+py -m larplauncher play --larp "D:\Games\Larp"
+py -m larplauncher pull | push
+py -m larplauncher backups
+py -m larplauncher restore --backup "<path from backups>"
+py -m larplauncher config --testing on|off
 ```
-Add `--force` to go ahead after a safety stop.
-
-## Where things are
-- Larp's saves: `<Larp>\data\7952987A\saves\0009000000000001\<GTA VI SCID>\<slot>~<hash>\v<N>\` (files `0`, `1`, `manifest`). `SARC0015` is the Autosave; `SARC0000` to `SARC0014` are the manual saves.
-- Program data, sync state and backups: `%LOCALAPPDATA%\LarpXboxSync\`.
+After a safety stop, add `--force` to go ahead. Testing mode can't be forced past.
 
 ## Status
-- Tested here against a simulated Xbox cloud and Larp folder (`python tests/test_sync.py`).
-- **Not yet run against the real Xbox cloud.** The cloud calls follow Save Garage's Xbox cloud code, which players have tested on Xbox Series X|S. Still, keep the backups until your first real push has loaded on the console.
+- Tested here with `python tests/test_sync.py` and `python tests/test_launcher.py` (29 tests). They run against a simulated Xbox cloud, a stand-in `larp.exe`, and the real `launch.ps1` from Larp v1.2.2. The window was opened on a virtual display and checked from screenshots.
+- **Not yet run against the real Xbox cloud or a real Larp install on Windows.** The cloud code follows Save Garage's, which players have tested on Xbox. Keep testing mode on until a few PC sessions behave as expected.
 
 ## Credits and licence
 GPL-3.0 (see LICENSE).
-- `larpsync/windows/*.ps1` are unchanged from [Save Garage](https://github.com/NotHGM/save-garage) (engine/xbox_cloud/windows), by LotteWS, GPL-3.0. `broker.py` and `cloud.py` follow LotteWS's native_bridge.py, storage.py and uploads.py.
-- The Larp save layout follows `crates/larp-hle/src/modules/xgamesave.rs` in [gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) (GPL-3.0-or-later).
+- `larplauncher/windows/*.ps1` are unchanged from [Save Garage](https://github.com/NotHGM/save-garage) (engine/xbox_cloud/windows), by LotteWS, GPL-3.0. `broker.py` and `cloud.py` follow LotteWS's native_bridge.py, storage.py and uploads.py. The save-header offsets follow Save Garage's xboxsave.py.
+- The launch steps and save layout follow [larpcity/larp](https://github.com/larpcity/larp) (`bin/launch.ps1`, `crates/larp-hle/src/modules/xgamesave.rs`; GPL-3.0-or-later).
 - Export-folder reading follows the format of [ardax12/xbox-cloud-save-downloader](https://github.com/ardax12/xbox-cloud-save-downloader) (MIT).
 
-This is a fan-made tool, not affiliated with Rockstar Games, Take-Two or Microsoft. Use it only on your own account's saves.
+This is a fan-made tool, not affiliated with Rockstar Games, Take-Two, Microsoft, or the Larp project. Use it only on your own account's saves.

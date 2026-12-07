@@ -1,4 +1,4 @@
-# Larp Xbox Sync - GNU GPL v3; see LICENSE.
+# Larp Launcher - GNU GPL v3; see LICENSE.
 # The broker launch and pipe protocol follow Save Garage's engine/xbox_cloud/native_bridge.py by LotteWS (GPL-3.0),
 # and windows/*.ps1 are LotteWS's scripts from Save Garage, unchanged.
 """Signs Xbox Live requests with the Xbox app's own sign-in.
@@ -55,7 +55,7 @@ class NativeBroker:
             raise BrokerError('Xbox cloud access needs Windows with the Xbox app installed.')
         self.stream = None
         self.state = {}
-        self.job = Path(tempfile.mkdtemp(prefix='larpsync-broker-'))
+        self.job = Path(tempfile.mkdtemp(prefix='larplauncher-broker-'))
         try:
             target = {'scid': scid or ZERO_SCID, 'xuid': xuid or ''}
             metadata, ready = self.job / 'target.json', self.job / 'state.json'

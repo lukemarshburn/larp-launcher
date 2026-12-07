@@ -1,4 +1,4 @@
-# Larp Xbox Sync - GNU GPL v3; see LICENSE.
+# Larp Launcher - GNU GPL v3; see LICENSE.
 """Larp's game saves (crates/larp-hle/src/modules/xgamesave.rs in gamingwithhomie/larp):
 
   <data>/7952987A/saves/0009000000000001/<scid>/<name>~<fnv1a64 of name>/v<N>/{0, 1, ..., manifest}
@@ -155,7 +155,7 @@ class LarpSaves:
             return None
         dest_dir = Path(dest_dir)
         dest_dir.mkdir(parents=True, exist_ok=True)
-        path = dest_dir / ('larp-saves-%s-%s.zip' % (label, datetime.now().strftime('%Y%m%d-%H%M%S')))
+        path = dest_dir / ('larp-saves-%s-%s.zip' % (label, datetime.now().strftime('%Y%m%d-%H%M%S-%f')[:-3]))
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
             for p in sorted(saves.rglob('*')):
                 if p.is_file():
