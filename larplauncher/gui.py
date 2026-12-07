@@ -43,7 +43,8 @@ class App:
         root.geometry('900x%d' % max(min(780, sh - 90), 600))     # leave room for the taskbar on 768p screens
         root.minsize(800, 600)
         theme.apply(root)
-        theme.Header(root, TITLE, 'GTA VI  \u00b7  VICE CITY, LEONIDA  \u00b7  XBOX SAVE SYNC').pack(fill='x')
+        theme.set_icon(root)
+        theme.Header(root, TITLE, 'GTA VI  \u00b7  VICE CITY\nXBOX SAVE SYNC').pack(fill='x')
 
         top = ttk.Frame(root, padding=(10, 10, 10, 0), style='Top.TFrame')
         top.pack(fill='x')
@@ -61,7 +62,7 @@ class App:
         self.banner.pack(fill='x', padx=10)
 
         # the log is packed first (at the bottom) so it always keeps its space; the tabs get the rest
-        self.log = scrolledtext.ScrolledText(root, height=6, state='disabled', font=theme.MONO)
+        self.log = scrolledtext.ScrolledText(root, height=6 if sh > 860 else 4, state='disabled', font=theme.MONO)
         theme.text_widget(self.log)
         self.log.pack(side='bottom', fill='x', padx=10, pady=10)
         nb = ttk.Notebook(root)
@@ -131,9 +132,10 @@ class App:
         nums = ttk.Frame(f)
         nums.pack(fill='x', pady=(6, 0))
         for j, (key, label) in enumerate(NUMBERS.items()):
-            ttk.Label(nums, text=label + ':').grid(row=j, column=0, sticky='w', pady=2)
+            ttk.Label(nums, text=label.replace(' (', '\n(') + ':', justify='left').grid(
+                row=0, column=2 * j, sticky='w', padx=(0 if j == 0 else 18, 6))
             v = tk.StringVar(value=g.get(key) or '')
-            ttk.Entry(nums, textvariable=v, width=10).grid(row=j, column=1, sticky='w', padx=(8, 0))
+            ttk.Entry(nums, textvariable=v, width=7).grid(row=0, column=2 * j + 1, sticky='w')
             self.vars[key] = v
         self.intro = tk.BooleanVar(value=bool(g.get('intro')))
         self.scripts = tk.BooleanVar(value=self.cfg['use_larp_scripts'])
@@ -144,20 +146,18 @@ class App:
                         variable=self.scripts).pack(side='left', padx=14)
         ttk.Label(f, text='More settings, one LARP_NAME=value per line (see docs/environment-variables.md in the Larp '
                   'repo):').pack(anchor='w', pady=(8, 2))
-        self.extra = tk.Text(f, height=3, font=theme.MONO)
+        self.extra = tk.Text(f, height=2, font=theme.MONO)
         theme.text_widget(self.extra)
         self.extra.insert('1.0', g.get('extra_env') or '')
         self.extra.pack(fill='x')
         bottom = ttk.Frame(f)
         bottom.pack(fill='x', pady=(8, 0))
         ttk.Button(bottom, text='Save settings', style='Accent.TButton', command=lambda: self.store(say=True)).pack(side='left')
-        ttk.Label(bottom, text='A value set here wins over the same row in the F10 menu; "Game default" leaves it to '
-                  'F10.', foreground=MUTED).pack(side='left', padx=10)
-        nv = ttk.Frame(f)
-        nv.pack(fill='x', pady=(8, 0))
-        ttk.Label(nv, text='NVIDIA shader heap fix (once, asks for admin):').pack(side='left')
-        ttk.Button(nv, text='12 GB+ cards (2048)', command=lambda: self.nv(2048)).pack(side='left', padx=6)
-        ttk.Button(nv, text='8-10 GB cards (1024)', command=lambda: self.nv(1024)).pack(side='left')
+        ttk.Label(bottom, text='NVIDIA shader heap fix (once, admin):', style='Muted.TLabel').pack(side='left', padx=(18, 6))
+        ttk.Button(bottom, text='12 GB+ cards', command=lambda: self.nv(2048)).pack(side='left')
+        ttk.Button(bottom, text='8-10 GB cards', command=lambda: self.nv(1024)).pack(side='left', padx=6)
+        ttk.Label(f, text='A value set here wins over the same row in the F10 menu; "Game default" leaves it to F10.',
+                  style='Muted.TLabel').pack(anchor='w', pady=(4, 0))
 
     def build_saves(self, nb):
         f = ttk.Frame(nb, padding=12)

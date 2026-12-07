@@ -1,7 +1,10 @@
 # Larp Launcher - GNU GPL v3; see LICENSE.
 """Vice City look: night-purple background, neon pink and teal, a sunset header with palms."""
 import tkinter as tk
+from pathlib import Path
 from tkinter import ttk
+
+ASSETS = Path(__file__).resolve().parent / 'assets'      # bundled into the exe by --add-data
 
 BG = '#1b0b2e'          # night purple
 PANEL = '#241040'       # tab body
@@ -77,6 +80,26 @@ def apply(root):
     s.configure('Vertical.TScrollbar', background='#33175a', troughcolor=FIELD, arrowcolor=TEAL, bordercolor=FIELD)
 
 
+def image(root, name):
+    """A bundled PNG as a Tk image, or None if it can't be loaded."""
+    try:
+        return tk.PhotoImage(master=root, file=str(ASSETS / name))
+    except (tk.TclError, OSError):
+        return None
+
+
+def set_icon(root):
+    try:
+        if (ASSETS / 'icon.ico').is_file() and root.tk.call('tk', 'windowingsystem') == 'win32':
+            root.iconbitmap(default=str(ASSETS / 'icon.ico'))
+        else:
+            root._icon = image(root, 'icon.png')
+            if root._icon:
+                root.iconphoto(True, root._icon)
+    except tk.TclError:
+        pass
+
+
 def text_widget(w):
     """Colours for tk.Text / ScrolledText."""
     w.configure(bg=FIELD, fg=TEXT, insertbackground=TEAL, selectbackground=PINK, selectforeground='white',
@@ -106,6 +129,7 @@ class Header(tk.Canvas):
     def __init__(self, parent, title, subtitle, height=118):
         super().__init__(parent, height=height, bg=BG, highlightthickness=0, bd=0)
         self.title, self.subtitle, self.font = title, subtitle, script_font(30)
+        self.logo = image(self, 'logo.png')                  # Luke's pixel-art logo, native size (225x99)
         self.bind('<Configure>', lambda e: self.draw(e.width, e.height))
 
     def draw(self, w, h):
@@ -118,7 +142,7 @@ class Header(tk.Canvas):
             i = min(int(t), n - 1)
             self.create_line(0, y, w, y, fill=_mix(SKY[i], SKY[i + 1], t - i))
         # sun with retro stripes, right of the title
-        cx, r = int(w * 0.72), int(h * 0.46)
+        cx, r = int(w * 0.74), int(h * 0.46)
         self.create_oval(cx - r, horizon - r, cx + r, horizon + r, fill='#ffcf5a', outline='')
         self.create_oval(cx - r + 6, horizon - r + 6, cx + r - 6, horizon + r - 6, fill='#ff9a4a', outline='')
         for k, y in enumerate(range(horizon - r // 2, horizon, 7)):
@@ -138,7 +162,17 @@ class Header(tk.Canvas):
         self.palm(int(w * 0.13), h, 0.75, 1)
         self.palm(int(w * 0.93), h, 1.05, 1)
         self.palm(int(w * 0.86), h, 0.7, -1)
-        # title in neon (teal glow under pink), subtitle under it; both measured so nothing overlaps
+        if self.logo:
+            lx = int(w * 0.19)
+            self.create_image(lx, (h - 3) // 2, image=self.logo, anchor='w')
+            sx = lx + self.logo.width() + 14
+            for i, line in enumerate(self.subtitle.split('\n')):
+                self.create_text(sx + 1, int(h * 0.5) + i * 17 + 1, text=line, font=('Segoe UI', 9, 'bold'),
+                                 fill='#2a0f55', anchor='w')
+                self.create_text(sx, int(h * 0.5) + i * 17, text=line, font=('Segoe UI', 9, 'bold'), fill='#ffe8f4',
+                                 anchor='w')
+            return
+        # no logo file: the title in neon (teal glow under pink), subtitle under it
         from tkinter import font
         f = font.Font(self, font=self.font)
         fh = f.metrics('linespace')
@@ -147,7 +181,7 @@ class Header(tk.Canvas):
             self.create_text(tx + dx, ty + dy, text=self.title, font=self.font, fill='#0b6f78', anchor='nw')
         self.create_text(tx + 1, ty + 1, text=self.title, font=self.font, fill=TEAL, anchor='nw')
         self.create_text(tx, ty, text=self.title, font=self.font, fill=PINK, anchor='nw')
-        self.create_text(tx + 4, ty + fh + 2, text=self.subtitle, font=('Segoe UI', 9, 'bold'), fill='#ffe8f4',
+        self.create_text(tx + 4, ty + fh + 2, text=self.subtitle.replace('\n', '  \u00b7  '), font=('Segoe UI', 9, 'bold'), fill='#ffe8f4',
                          anchor='nw')
 
     def palm(self, x, base, s, lean):

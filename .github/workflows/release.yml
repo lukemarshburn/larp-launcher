@@ -31,6 +31,7 @@ jobs:
           python -m pip install --upgrade pip pyinstaller
           pyinstaller --noconfirm --onefile --windowed --name LarpLauncher `
             --add-data "larplauncher\windows;larplauncher\windows" `
+            --add-data "larplauncher\assets;larplauncher\assets" --icon larplauncher\assets\icon.ico `
             --collect-submodules larplauncher `
             LarpLauncher.py
 
@@ -46,7 +47,7 @@ jobs:
           $p = Start-Process dist\LarpLauncher.exe -ArgumentList 'push','--larp',"$env:RUNNER_TEMP\Larp" -Wait -PassThru
           if ($p.ExitCode -ne 3) { throw "push in testing mode exited $($p.ExitCode), expected 3" }
           # the bundled Xbox broker scripts must be inside the exe
-          python -c "import zlib,sys; d=open('dist/LarpLauncher.exe','rb').read(); sys.exit(0 if b'native_storage_broker.ps1' in d else 1)"
+          python -c "import sys; d=open('dist/LarpLauncher.exe','rb').read(); sys.exit(0 if b'native_storage_broker.ps1' in d and b'assets' in d else 1)"
           (Get-FileHash dist\LarpLauncher.exe -Algorithm SHA256).Hash.ToLower() + '  LarpLauncher.exe' | Out-File -Encoding ascii dist\SHA256SUMS.txt
           Get-Content dist\SHA256SUMS.txt
 

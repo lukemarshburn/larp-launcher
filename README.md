@@ -1,6 +1,8 @@
-# Larp Launcher
+<p align="center"><img src="docs/logo.png" alt="Larp Launcher" width="480"></p>
 
 A Windows launcher for **GTA VI on PC through [Larp](https://github.com/larpcity/larp)** (the CNF build), with Xbox cloud save sync built in.
+
+<p align="center"><img src="docs/screenshot-play.png" alt="The Play tab" width="720"></p>
 
 Press **PLAY** and it:
 1. **Pulls** your latest save from the Xbox cloud into Larp: **off by default**, and when it's on it is skipped whenever the PC save is newer than the Xbox one (no prompt, nothing overwritten).
