@@ -62,7 +62,7 @@ class App:
         self.banner.pack(fill='x', padx=10)
 
         # the log is packed first (at the bottom) so it always keeps its space; the tabs get the rest
-        self.log = scrolledtext.ScrolledText(root, height=6 if sh > 860 else 4, state='disabled', font=theme.MONO)
+        self.log = scrolledtext.ScrolledText(root, height=6 if sh > 860 else 3, state='disabled', font=theme.MONO)
         theme.text_widget(self.log)
         self.log.pack(side='bottom', fill='x', padx=10, pady=10)
         nb = ttk.Notebook(root)
