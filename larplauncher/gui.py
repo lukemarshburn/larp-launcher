@@ -39,8 +39,9 @@ class App:
     def __init__(self, root):
         self.root, self.cfg, self.q, self.busy = root, config.load(), queue.Queue(), False
         root.title(TITLE + ' - GTA VI')
-        root.geometry('900x780')
-        root.minsize(800, 640)
+        sh = root.winfo_screenheight()
+        root.geometry('900x%d' % max(min(780, sh - 90), 600))     # leave room for the taskbar on 768p screens
+        root.minsize(800, 600)
         theme.apply(root)
         theme.Header(root, TITLE, 'GTA VI  \u00b7  VICE CITY, LEONIDA  \u00b7  XBOX SAVE SYNC').pack(fill='x')
 
@@ -66,7 +67,7 @@ class App:
         self.build_saves(nb)
         self.build_updates(nb)
 
-        self.log = scrolledtext.ScrolledText(root, height=10, state='disabled', font=theme.MONO)
+        self.log = scrolledtext.ScrolledText(root, height=6, state='disabled', font=theme.MONO)
         theme.text_widget(self.log)
         self.log.pack(fill='both', expand=True, padx=10, pady=10)
         self.refresh()
@@ -200,20 +201,19 @@ class App:
         opts = ttk.Frame(f)
         opts.pack(anchor='w', pady=(10, 0))
         self.upd_mode = tk.StringVar(value=self.cfg['larp_updates'])
-        ttk.Label(opts, text='When a new Larp is out:').grid(row=0, column=0, sticky='w')
-        for i, (v, t) in enumerate((('auto', 'Install it automatically (before playing)'),
-                                    ('notify', 'Ask me'), ('off', "Don't check"))):
-            ttk.Radiobutton(opts, text=t, value=v, variable=self.upd_mode, command=self.store).grid(
-                row=0, column=i + 1, sticky='w', padx=(8, 0))
         self.gpu = tk.StringVar(value=self.cfg['larp_gpu'])
-        ttk.Label(opts, text='Graphics card:').grid(row=1, column=0, sticky='w', pady=(4, 0))
-        ttk.Radiobutton(opts, text='NVIDIA', value='nvidia', variable=self.gpu, command=self.store).grid(
-            row=1, column=1, sticky='w', padx=(8, 0), pady=(4, 0))
-        ttk.Radiobutton(opts, text='AMD (gets AMD builds only)', value='amd', variable=self.gpu,
-                        command=self.store).grid(row=1, column=2, sticky='w', padx=(8, 0), pady=(4, 0))
         self.prerel = tk.BooleanVar(value=self.cfg['larp_prerelease'])
+        rows = (('When a new Larp is out:', self.upd_mode,
+                 (('notify', 'Ask me'), ('auto', 'Install it automatically (before playing)'), ('off', "Don't check"))),
+                ('Graphics card:', self.gpu, (('nvidia', 'NVIDIA'), ('amd', 'AMD (gets AMD builds only)'))))
+        for r, (label, var, options) in enumerate(rows):
+            ttk.Label(opts, text=label).grid(row=r, column=0, sticky='w', pady=2)
+            line = ttk.Frame(opts)
+            line.grid(row=r, column=1, sticky='w', padx=(8, 0), pady=2)
+            for v, t in options:
+                ttk.Radiobutton(line, text=t, value=v, variable=var, command=self.store).pack(side='left', padx=(0, 18))
         ttk.Checkbutton(opts, text='Include test (pre-release) builds', variable=self.prerel, command=self.store).grid(
-            row=2, column=1, columnspan=3, sticky='w', padx=(8, 0), pady=(4, 0))
+            row=2, column=1, sticky='w', padx=(8, 0), pady=2)
         ttk.Label(f, text='Release notes:').pack(anchor='w', pady=(10, 2))
         self.notes = scrolledtext.ScrolledText(f, height=7, wrap='word', font=('Segoe UI', 9), state='disabled')
         theme.text_widget(self.notes)
@@ -385,6 +385,7 @@ class App:
                 lt['tag'], lt['asset'], (lt['published'] or '')[:10], '  -> UPDATE AVAILABLE' if res['available'] else
                 '  (up to date)'), foreground=WARN if res['available'] else GOOD)
             notes = updates.short_notes(lt['notes'])
+        self.upd_buttons[1].configure(style='Accent.TButton' if res['available'] else 'TButton')
         self.notes.configure(state='normal')
         self.notes.delete('1.0', 'end')
         self.notes.insert('1.0', notes)

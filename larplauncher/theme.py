@@ -58,7 +58,7 @@ def apply(root):
           foreground=[('disabled', '#6d5a86')], bordercolor=[('active', PINK)])
     s.configure('Accent.TButton', background=PINK, foreground='white', bordercolor=PINK)
     s.map('Accent.TButton', background=[('disabled', '#5a2a4a'), ('pressed', ORANGE), ('active', PINK_HI)])
-    s.configure('TEntry', fieldbackground=FIELD, foreground=TEXT, bordercolor=LINE, padding=4)
+    s.configure('TEntry', fieldbackground=FIELD, foreground=TEXT, bordercolor=LINE, padding=(4, 2))
     s.map('TEntry', bordercolor=[('focus', TEAL)])
     s.configure('TCombobox', fieldbackground=FIELD, background='#33175a', foreground=TEXT, arrowcolor=TEAL,
                 bordercolor=LINE, padding=3)
