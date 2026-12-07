@@ -24,6 +24,14 @@ Larp's own `bin\launch.ps1` clears every `LARP_*` setting it inherits, and each 
 
 The tab also has buttons for Larp's NVIDIA shader-heap fix (`larp.exe nv-profile`, which asks for admin) and lets you set the game folder (`game-dir.txt`) if it's missing.
 
+## Larp updates
+The launcher checks [larpcity/larp releases](https://github.com/larpcity/larp/releases) when it opens (**Larp updates** tab):
+- **Ask me** (default): it tells you when a new Larp is out and shows the release notes. **Install automatically** updates Larp before you play (never while the game runs; an update problem never stops you playing). **Don't check** turns it off.
+- It installs the `UPDATE` zip for your graphics card: NVIDIA gets `larp-vX-windows-UPDATE.zip`, AMD gets only `-windows-amd-UPDATE.zip` (AMD builds come out separately, so AMD can lag behind). Test builds are skipped unless you tick **Include test builds**.
+- Safety: the download must match the SHA-256 GitHub publishes for it, and the new `larp.exe` must match the SHA-256 in `BUILD.txt`. Every file the update replaces is backed up (and the backup checked) first, and if anything fails the old files go back automatically. **Undo the last Larp update** puts the previous version back.
+- Never touched: `data\` (saves), `cache\` (shader cache), `logs\`, `options.ini`, `controls.ini`, `game-dir.txt`.
+- The installed version is read from Larp's `BUILD.txt`.
+
 ## Save sync
 Larp runs the Xbox Series build, so its save files are the same bytes as the Xbox cloud's. Nothing is decrypted or converted; only the folder layout differs.
 
@@ -63,11 +71,13 @@ py -m larplauncher pull | push
 py -m larplauncher backups
 py -m larplauncher restore --backup "<path from backups>"
 py -m larplauncher config --testing on|off
+py -m larplauncher config --updates auto|notify|off --gpu nvidia|amd
+py -m larplauncher larp-update [--check | --undo]
 ```
 After a safety stop, add `--force` to go ahead. Testing mode can't be forced past.
 
 ## Status
-- Tested here with `python tests/test_sync.py` and `python tests/test_launcher.py` (29 tests). They run against a simulated Xbox cloud, a stand-in `larp.exe`, and the real `launch.ps1` from Larp v1.2.2. The window was opened on a virtual display and checked from screenshots.
+- Tested here with `python tests/test_sync.py`, `tests/test_launcher.py` and `tests/test_updates.py` (39 tests). They run against a simulated Xbox cloud, a stand-in `larp.exe`, the real `launch.ps1` from Larp v1.2.2, a saved copy of the real larpcity/larp release list, and (when present) the real v1.2.3 UPDATE zip. The window was opened on a virtual display and checked from screenshots.
 - **Not yet run against the real Xbox cloud or a real Larp install on Windows.** The cloud code follows Save Garage's, which players have tested on Xbox. Keep testing mode on until a few PC sessions behave as expected.
 
 ## Credits and licence

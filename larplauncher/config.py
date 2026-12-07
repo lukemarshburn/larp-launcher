@@ -13,6 +13,11 @@ DEFAULTS = {
     'auto_push': True,           # push to the Xbox after the game closes (never in testing mode)
     'include_settings': False,
     'use_larp_scripts': False,   # start series-x.cmd / series-s.cmd instead (the settings below are then ignored)
+    # Larp updates from github.com/larpcity/larp/releases: 'auto' installs them (before playing, never while the
+    # game runs), 'notify' asks, 'off' never checks.
+    'larp_updates': 'notify',
+    'larp_gpu': 'nvidia',        # which UPDATE zip: nvidia (windows) or amd (windows-amd)
+    'larp_prerelease': False,    # also offer test (pre-release) builds
     'game': {
         'console': 'series-x',   # series-x | series-s
         'intro': False,          # launch.ps1 skips the intro (-skipToIIS) unless -Intro
@@ -42,6 +47,10 @@ def load():
             cfg[k] = v
     if not isinstance(cfg.get('testing_mode'), bool):       # anything unreadable counts as testing mode on
         cfg['testing_mode'] = True
+    if cfg.get('larp_updates') not in ('auto', 'notify', 'off'):
+        cfg['larp_updates'] = 'notify'
+    if cfg.get('larp_gpu') not in ('nvidia', 'amd'):
+        cfg['larp_gpu'] = 'nvidia'
     return cfg
 
 

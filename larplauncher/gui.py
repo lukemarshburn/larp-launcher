@@ -7,8 +7,9 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
-from . import config, launcher
-from .sync import NeedsConfirm, TestingMode, backups_dir, list_backups, pull, push, restore
+from . import config, launcher, updates
+from .sync import (NeedsConfirm, TestingMode, app_dir, backups_dir, larp_running, list_backups, pull, push,
+                   restore)
 
 TITLE = 'Larp Launcher'
 DEFAULT = 'Game default'
@@ -60,6 +61,7 @@ class App:
         self.build_play(nb)
         self.build_settings(nb)
         self.build_saves(nb)
+        self.build_updates(nb)
 
         self.log = scrolledtext.ScrolledText(root, height=12, state='disabled', font=('Consolas', 9))
         self.log.pack(fill='both', expand=True, padx=10, pady=10)
@@ -67,6 +69,7 @@ class App:
         self.say('Ready. Play pulls your Xbox save, starts Larp, and when the game closes pushes your PC progress back '
                  '(not in testing mode).')
         root.after(100, self.drain)
+        root.after(1500, self.startup_check)
 
     # ---------------------------------------------------------------- tabs
     def build_play(self, nb):
@@ -170,6 +173,51 @@ class App:
             'Before anything is overwritten, the newer copy is checked and the side being changed is backed up (and '
             'the backup checked). Pushing closes GTA VI on the Xbox if it is running there.')).pack(anchor='w', pady=(10, 0))
 
+    def build_updates(self, nb):
+        f = ttk.Frame(nb, padding=12)
+        nb.add(f, text='  Larp updates  ')
+        info = ttk.Frame(f)
+        info.pack(fill='x')
+        self.upd_installed = ttk.Label(info, text='Installed Larp: -')
+        self.upd_installed.grid(row=0, column=0, sticky='w')
+        self.upd_latest = ttk.Label(info, text='Latest for your GPU: not checked yet')
+        self.upd_latest.grid(row=1, column=0, sticky='w')
+        row = ttk.Frame(f)
+        row.pack(anchor='w', pady=(8, 0))
+        self.upd_buttons = [ttk.Button(row, text='Check now', command=lambda: self.check_updates(interactive=True)),
+                            ttk.Button(row, text='Update Larp now', command=self.install_update),
+                            ttk.Button(row, text='Undo the last Larp update', command=self.rollback_update)]
+        for b in self.upd_buttons:
+            b.pack(side='left', padx=(0, 6))
+        ttk.Button(row, text='Open releases page', command=lambda: os.startfile(
+            'https://github.com/%s/releases' % updates.REPO)).pack(side='left')
+        opts = ttk.Frame(f)
+        opts.pack(anchor='w', pady=(10, 0))
+        self.upd_mode = tk.StringVar(value=self.cfg['larp_updates'])
+        ttk.Label(opts, text='When a new Larp is out:').grid(row=0, column=0, sticky='w')
+        for i, (v, t) in enumerate((('auto', 'Install it automatically (before playing)'),
+                                    ('notify', 'Ask me'), ('off', "Don't check"))):
+            ttk.Radiobutton(opts, text=t, value=v, variable=self.upd_mode, command=self.store).grid(
+                row=0, column=i + 1, sticky='w', padx=(8, 0))
+        self.gpu = tk.StringVar(value=self.cfg['larp_gpu'])
+        ttk.Label(opts, text='Graphics card:').grid(row=1, column=0, sticky='w', pady=(4, 0))
+        ttk.Radiobutton(opts, text='NVIDIA', value='nvidia', variable=self.gpu, command=self.store).grid(
+            row=1, column=1, sticky='w', padx=(8, 0), pady=(4, 0))
+        ttk.Radiobutton(opts, text='AMD (gets AMD builds only)', value='amd', variable=self.gpu,
+                        command=self.store).grid(row=1, column=2, sticky='w', padx=(8, 0), pady=(4, 0))
+        self.prerel = tk.BooleanVar(value=self.cfg['larp_prerelease'])
+        ttk.Checkbutton(opts, text='Include test (pre-release) builds', variable=self.prerel, command=self.store).grid(
+            row=2, column=1, columnspan=3, sticky='w', padx=(8, 0), pady=(4, 0))
+        ttk.Label(f, text='Release notes:').pack(anchor='w', pady=(10, 2))
+        self.notes = scrolledtext.ScrolledText(f, height=7, wrap='word', font=('Segoe UI', 9), state='disabled')
+        self.notes.pack(fill='x')
+        ttk.Label(f, foreground='#555', wraplength=780, justify='left', text=(
+            'Updates come from github.com/larpcity/larp/releases (the UPDATE zip for your card). The download is '
+            'checked against GitHub\'s SHA-256; your data, cache, options.ini, controls.ini and game-dir.txt are never '
+            'touched; every replaced file is backed up first, and a failed update is undone by itself.')
+                  ).pack(anchor='w', pady=(8, 0))
+        self.last_check = None
+
     # ---------------------------------------------------------------- state
     def store(self, say=False):
         """Copy the widgets into the config and save it."""
@@ -184,6 +232,7 @@ class App:
             mapping = CHOICES[key][2] if key in CHOICES else None
             g[key] = '' if val == DEFAULT else (mapping or {}).get(val, val)
         g['extra_env'] = self.extra.get('1.0', 'end').strip()
+        c['larp_updates'], c['larp_gpu'], c['larp_prerelease'] = self.upd_mode.get(), self.gpu.get(), self.prerel.get()
         config.save(c)
         if say:
             self.say('Settings saved.')
@@ -276,6 +325,8 @@ class App:
         self.busy = busy
         self.play_btn.configure(state='disabled' if busy else 'normal', text='PLAYING...' if busy else 'PLAY')
         self.sync_buttons[0].configure(state='disabled' if busy else 'normal')
+        for b in self.upd_buttons:
+            b.configure(state='disabled' if busy else 'normal')
         self.refresh()
 
     def worker(self, fn):
@@ -311,6 +362,103 @@ class App:
             self.say('%s cancelled.' % label)
             return None
 
+    # ---------------------------------------------------------------- Larp updates
+    def show_check(self, res):
+        self.last_check = res
+        inst = res['installed']
+        self.upd_installed.configure(text='Installed Larp: %s%s' % (
+            inst['label'], '  (a build for another graphics card)' if inst.get('wrong_gpu') else ''))
+        lt = res['latest']
+        if not lt:
+            self.upd_latest.configure(text='Latest for your GPU: no release with a matching UPDATE zip', foreground='#b00')
+            notes = ''
+        else:
+            self.upd_latest.configure(text='Latest for your GPU: %s (%s, %s)%s' % (
+                lt['tag'], lt['asset'], (lt['published'] or '')[:10], '  -> UPDATE AVAILABLE' if res['available'] else
+                '  (up to date)'), foreground='#b45f06' if res['available'] else '#2e7d32')
+            notes = updates.short_notes(lt['notes'])
+        self.notes.configure(state='normal')
+        self.notes.delete('1.0', 'end')
+        self.notes.insert('1.0', notes)
+        self.notes.configure(state='disabled')
+
+    def check_updates(self, interactive=False, then=None):
+        """Check in the background; then(res) runs in the window's thread."""
+        self.store()
+        larp = self.cfg['larp']
+        if not larp or not (Path(larp) / 'bin' / 'larp.exe').is_file():
+            if interactive:
+                messagebox.showerror(TITLE, 'Choose your Larp folder first.')
+            return
+        if interactive:
+            self.say('Checking github.com/%s for Larp updates...' % updates.REPO)
+
+        def body():
+            try:
+                res = updates.check(larp, self.cfg['larp_gpu'], self.cfg['larp_prerelease'])
+            except updates.UpdateError as e:
+                self.say(str(e))
+                return
+            self.q.put(lambda: self.show_check(res))
+            if interactive or res['available']:
+                self.say('Larp: installed %s, latest for %s %s%s.' % (
+                    updates.show(res['installed']['version']), self.cfg['larp_gpu'].upper(),
+                    res['latest']['tag'] if res['latest'] else 'none',
+                    ' - update available' if res['available'] else ' - up to date'))
+            if then:
+                self.q.put(lambda: then(res))
+        threading.Thread(target=body, daemon=True).start()
+
+    def startup_check(self):
+        if self.cfg['larp_updates'] == 'off':
+            return
+
+        def after(res):
+            if not res['available'] or self.busy:
+                return
+            lt = res['latest']
+            if self.cfg['larp_updates'] == 'auto':
+                self.install_update(res, confirm=False)
+            elif messagebox.askyesno(TITLE, 'Larp %s is out (you have %s).\n\n%s\n\nUpdate Larp now? Your saves, '
+                                     'settings and shader cache are kept, and the update can be undone.' % (
+                                         lt['tag'], updates.show(res['installed']['version']),
+                                         updates.short_notes(lt['notes'], 600))):
+                self.install_update(res, confirm=False)
+        self.check_updates(then=after)
+
+    def install_update(self, res=None, confirm=True):
+        res = res or self.last_check
+        if res is None:
+            self.check_updates(interactive=True, then=lambda r: self.install_update(r, confirm))
+            return
+        if not res['available']:
+            messagebox.showinfo(TITLE, 'Larp is up to date.')
+            return
+        if confirm and not messagebox.askyesno(TITLE, 'Update Larp to %s now?' % res['latest']['tag']):
+            return
+
+        def go():
+            self.say('\n=== LARP UPDATE to %s ===' % res['latest']['tag'])
+            updates.update_now(self.cfg['larp'], self.cfg['larp_gpu'], self.cfg['larp_prerelease'],
+                               app_dir() / 'downloads', backups_dir(), log=self.say, running=larp_running, result=res)
+            self.q.put(lambda: self.check_updates())
+        self.worker(go)
+
+    def rollback_update(self):
+        rb = updates.rollbacks(backups_dir())
+        if not rb:
+            messagebox.showinfo(TITLE, 'No Larp update has been installed by the launcher yet.')
+            return
+        if not messagebox.askyesno(TITLE, 'Undo the last Larp update?\n\n%s' % rb[0].name):
+            return
+
+        def go():
+            self.say('\n=== UNDO LARP UPDATE ===')
+            updates.rollback(self.cfg['larp'], rb[0], log=self.say, running=larp_running)
+            rb[0].rename(rb[0].with_name('undone-' + rb[0].name))
+            self.q.put(lambda: self.check_updates())
+        self.worker(go)
+
     # ---------------------------------------------------------------- actions
     def play(self):
         def go():
@@ -319,6 +467,12 @@ class App:
             problems = launcher.check_install(larp)
             if problems:
                 raise launcher.LaunchError(' '.join(problems))
+            if c['larp_updates'] == 'auto':
+                try:
+                    updates.update_now(larp, c['larp_gpu'], c['larp_prerelease'], app_dir() / 'downloads', backups_dir(),
+                                       log=self.say, running=larp_running)
+                except updates.UpdateError as e:          # an update problem must not stop playing
+                    self.say('Larp update skipped: %s' % e)
             if c['auto_pull']:
                 self.say('\n=== PULL before playing ===')
                 try:

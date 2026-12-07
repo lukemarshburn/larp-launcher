@@ -24,6 +24,7 @@ jobs:
         run: |
           python tests/test_sync.py
           python tests/test_launcher.py
+          python tests/test_updates.py
 
       - name: Build LarpLauncher.exe
         run: |

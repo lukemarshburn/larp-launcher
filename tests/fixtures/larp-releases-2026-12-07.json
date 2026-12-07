@@ -1,0 +1,832 @@
+[
+ {
+  "tag_name": "v1.2.3",
+  "name": "LARP v1.2.3",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-07T04:27:31Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.2.3",
+  "body": "## LARP `v1.2.3`: 58 community fixes and additions (Windows NVIDIA)\n\n> **NVIDIA on Windows.** Updating from `v1.2.2` keeps your shader cache and pipelines: **no rebuild, no long first start.** Coming from `v1.2.1` or older, the one-time pipeline rebuild from [`v1.2.2`](https://github.com/larpcity/la",
+  "assets": [
+   {
+    "name": "larp-v1.2.3-windows-FULL.zip",
+    "size": 133626261,
+    "digest": "sha256:fe327978f17801c4fb8e0afb344db21d95fe9382c462578db70c8adf6fd37449",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.3/larp-v1.2.3-windows-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.3-windows-UPDATE.zip",
+    "size": 17741647,
+    "digest": "sha256:ff6b23208ea651117d78908fa6c2b6804b7bf2022fe4de68cdccba21e6179aca",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.3/larp-v1.2.3-windows-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.2.2",
+  "name": "LARP v1.2.2",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-07T02:49:45Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.2.2",
+  "body": "## LARP `v1.2.2` \u2014 Square Shadows Fix for NVIDIA (Windows)\n\n> **NVIDIA on Windows only.** AMD and Linux / Steam Deck: nothing changes for you in this release, stay on `v1.2.1`.\n\n### What's fixed\n\n- **Blocky / square shadows and dark patches after a restart (`#1858`, yoztuerk):** On NVIDIA, the first",
+  "assets": [
+   {
+    "name": "larp-v1.2.2-windows-FULL.zip",
+    "size": 133582138,
+    "digest": "sha256:c040f7be1743e543459b509704985f6c03d8555a61607b53e6925ca6606b0dbf",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.2/larp-v1.2.2-windows-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.2-windows-UPDATE.zip",
+    "size": 17697524,
+    "digest": "sha256:98ace8fa92a4861e5f82e41f194a372ffb0c896eb0f9c911113f70e49a4be356",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.2/larp-v1.2.2-windows-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.2.1",
+  "name": "LARP v1.2.1",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-07T01:32:32Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.2.1",
+  "body": "## LARP `v1.2.1` \u2014 Compile Speedup, Reflection Squares Fix & Stutter/Perf Release (NVIDIA \u00b7 AMD \u00b7 Linux/Proton)\n\n> **Shader Cache Impact vs `v1.2.0`: PARTIAL / FAST RE-TRANSLATION.** The `cache/shaders/` translation table refreshes once (~40% faster thanks to `#1769`), while **already-compiled `v1.2",
+  "assets": [
+   {
+    "name": "larp-v1.2.1-linux-FULL.zip",
+    "size": 133406053,
+    "digest": "sha256:6089f039c9d7e23e53096b1ddfb4785073553fe276c4ecd2fe89e78d37f1e85e",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.1/larp-v1.2.1-linux-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.1-linux-UPDATE.zip",
+    "size": 17517914,
+    "digest": "sha256:fa279d7bc96dc857e24ebcc9e696891caa515b09f88c3267e72552eedd25aa79",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.1/larp-v1.2.1-linux-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.2.1-windows-amd-FULL.zip",
+    "size": 133950333,
+    "digest": "sha256:c980d5e2a7932a033739da22f88301429b89d30bf60619a5225e29b41c07f110",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.1/larp-v1.2.1-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.1-windows-amd-UPDATE.zip",
+    "size": 18065722,
+    "digest": "sha256:955ae5112b25cc42b364639966b1aea7402375d4d8897aa370ce710b5e22936e",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.1/larp-v1.2.1-windows-amd-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.2.1-windows-FULL.zip",
+    "size": 133370270,
+    "digest": "sha256:feec202e0657f18e2f76f6723fb62e2ae581b36625b145f5bddb6cd85b21e35d",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.1/larp-v1.2.1-windows-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.1-windows-UPDATE.zip",
+    "size": 17485657,
+    "digest": "sha256:394d1606125342e898fea04e22cf5ec593ac0cb9103c927d16e6651344e81d45",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.1/larp-v1.2.1-windows-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.2.0",
+  "name": "LARP v1.2.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T21:29:25Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.2.0",
+  "body": "## LARP `v1.2.0` \u2014 Shader batch release (NVIDIA \u00b7 Linux/Proton \u00b7 AMD)\n\n> **Shader Cache Impact vs `v1.1.12`: FULL.** The first start after updating recompiles the shader cache once (allow several minutes on the first launch). Later starts are fast again.\n\n### What's new\n\n**Shader translation fixes (",
+  "assets": [
+   {
+    "name": "larp-v1.2.0-linux-FULL.zip",
+    "size": 133386263,
+    "digest": "sha256:70586e98c7012f2c048df29616e30f45222021a9225705bd4c33dfd0fc36f37f",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.0/larp-v1.2.0-linux-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.0-linux-UPDATE.zip",
+    "size": 17498124,
+    "digest": "sha256:2f43e8fb6bb4d5539e56f2f64664463579a5de295b0d014f201284ff740d761a",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.0/larp-v1.2.0-linux-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.2.0-windows-amd-FULL.zip",
+    "size": 133914613,
+    "digest": "sha256:5bcc72f036e68ccfc40f09ead3b54f66cee15918c176e16853772429097f498d",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.0/larp-v1.2.0-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.0-windows-amd-UPDATE.zip",
+    "size": 18030001,
+    "digest": "sha256:e65e5fab36f8b91eee92e719fe3bafb429289e961b257c3522834883bef02611",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.0/larp-v1.2.0-windows-amd-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.2.0-windows-FULL.zip",
+    "size": 133344743,
+    "digest": "sha256:07b2714965ba22cd8380d6c37f1d84743de2919976a6185d3be79d4a0a95bfd2",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.0/larp-v1.2.0-windows-FULL.zip"
+   },
+   {
+    "name": "larp-v1.2.0-windows-UPDATE.zip",
+    "size": 17460131,
+    "digest": "sha256:cf42bee6d19a7d09ae12636c96c152ec1d8a649b054b2cc01b9e2dca6bd31516",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.2.0/larp-v1.2.0-windows-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.12",
+  "name": "v1.1.12 \u2014 NVIDIA 616/617 Shadow Fix, Hardened MFG, Controls Profiles & VRAM/RAM Stability (Cache: NONE)",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T17:39:50Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.12",
+  "body": "## Shader Cache Compatibility: **NONE** (Zero Recompile vs `v1.1.7`\u2013`v1.1.11`!)\n\nDrop-in update over `v1.1.7`\u2013`v1.1.11` (`UPDATE` zip keeps your existing shader cache, saves, and settings \u2014 **be sure to extract the full `Larp\\bin\\shader-replace\\nvidia-od\\` folder** from the `UPDATE` zip so Blackwell",
+  "assets": [
+   {
+    "name": "larp-v1.1.12-linux-proton-FULL.zip",
+    "size": 133119490,
+    "digest": "sha256:e9f86f5a5bd119337ce50b26e52c5749da637658a1cefb6148a24da63e267fa8",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12/larp-v1.1.12-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.12-linux-proton-UPDATE.zip",
+    "size": 17231348,
+    "digest": "sha256:d639a560954d89716be4c9323266ec88f08c266b34969b6981589f4fd9015c0e",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12/larp-v1.1.12-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.12-windows-nvidia-FULL.zip",
+    "size": 133081458,
+    "digest": "sha256:26eab6af6213767b671ca43051541e0bad38ee9a826b1352a8aa4a9d1e2b02bd",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12/larp-v1.1.12-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.12-windows-nvidia-UPDATE.zip",
+    "size": 17196843,
+    "digest": "sha256:7c3a5dc1af123ed42d7bfe55f67b27d4af1102ba1a86f1ec17cf5b462d757a26",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12/larp-v1.1.12-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.12-amd.2",
+  "name": "v1.1.12-amd.2 - Windows (AMD Radeon) [Pre-release Test, hotfix]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T19:30:32Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.12-amd.2",
+  "body": "## LARP `v1.1.12-amd.2` \u2014 Windows (AMD Radeon) `[Pre-release Test]`\n\n> **Shader Cache Impact vs `v1.1.12-amd`: NONE.** If you already ran `v1.1.12-amd`, just take the **UPDATE** zip; there's no recompile.\n> **NVIDIA / Linux-Proton users:** Use [`v1.1.12` Stable](https://github.com/gamingwithhomie/la",
+  "assets": [
+   {
+    "name": "larp-v1.1.12.2-windows-amd-FULL.zip",
+    "size": 134833242,
+    "digest": "sha256:2cb011881e3482ab604f548123cbe348fdf8f82d486e1332cb279ef0a4adc80e",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12-amd.2/larp-v1.1.12.2-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.12.2-windows-amd-UPDATE.zip",
+    "size": 18085253,
+    "digest": "sha256:6e6f327eaa00006e4efc622cb6173cb848f39dd69fd0b0f7f5492b4249d73e8d",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12-amd.2/larp-v1.1.12.2-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.12-amd",
+  "name": "v1.1.12-amd - Windows (AMD Radeon) [Pre-release Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T18:42:36Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.12-amd",
+  "body": "## LARP `v1.1.12-amd` \u2014 Windows (AMD Radeon) `[Pre-release Test]`\n\n> **Shader Cache Impact: FULL once on first launch**\n> This build bundles a batch of shader-translator fixes for AMD, so your pipeline cache is rebuilt **once** on first launch. Expect the first-launch compile again.\n>\n> **NVIDIA / L",
+  "assets": [
+   {
+    "name": "larp-v1.1.12-windows-amd-FULL.zip",
+    "size": 134830038,
+    "digest": "sha256:d7ecb61a7b4fce031f46162625a9d2b9fb2fb439bc1920c8f42bf36cf1ce291d",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12-amd/larp-v1.1.12-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.12-windows-amd-UPDATE.zip",
+    "size": 18082049,
+    "digest": "sha256:6d5b70a4c8bace2aecb6c2b2716be66b58d3d5c96ab3300ee40e3b9540cce151",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.12-amd/larp-v1.1.12-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.11",
+  "name": "v1.1.11 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T15:35:54Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.11",
+  "body": "## LARP `v1.1.11` \u2014 Windows (NVIDIA) + Linux/Proton `[Stable]`\n\n> **Shader Cache Impact from `v1.1.7`, `v1.1.8`, `v1.1.9`, or `v1.1.10`: NONE**\n> Zero files in `crates/larp-shader/` or `shaders/` were modified. Drop-in instant update with zero shader recompilation.\n>\n> **AMD Radeon users:** Continue",
+  "assets": [
+   {
+    "name": "larp-v1.1.11-linux-proton-FULL.zip",
+    "size": 132347245,
+    "digest": "sha256:b244154c8093f8942766d14a7c984b6fe5d6ed188fe599f4453afb72041372f4",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.11/larp-v1.1.11-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.11-linux-proton-UPDATE.zip",
+    "size": 16459103,
+    "digest": "sha256:877351d0583a93e87f72890203c46fc3f99de4fa38ec5ac7f76314987b4ce2e3",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.11/larp-v1.1.11-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.11-windows-nvidia-FULL.zip",
+    "size": 132321869,
+    "digest": "sha256:f17d5e59c9c5f46b2fe37daa29f7a0d4497e6aba1f246c0dc6334a668c217cfb",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.11/larp-v1.1.11-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.11-windows-nvidia-UPDATE.zip",
+    "size": 16437254,
+    "digest": "sha256:2f5339a750a038d242ed9d6d124ea9980540155b4dcab23842de872f99bbbff3",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.11/larp-v1.1.11-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.11-amd",
+  "name": "v1.1.11-amd - Windows (AMD Radeon) [Pre-release Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T15:59:04Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.11-amd",
+  "body": "## LARP `v1.1.11-amd` \u2014 Windows (AMD Radeon) `[Pre-release Test]`\n\n> **Shader Cache Impact: FULL once on first launch**\n> This release bundles **#906** (`LARP_HEAP_FIRST_LANE` pixel-shader scalarization) and **#1039** (Windows-only `LARP_NO_LIVE_QUADS` gate) together so AMD users only recompile shad",
+  "assets": [
+   {
+    "name": "larp-v1.1.11-windows-amd-FULL.zip",
+    "size": 132809838,
+    "digest": "sha256:c6ace73c7e9db869ba79e4ecb9e68c7d0048fced6b62bfd728770ad49e97b260",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.11-amd/larp-v1.1.11-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.11-windows-amd-UPDATE.zip",
+    "size": 16925223,
+    "digest": "sha256:277296e4e101f62a29e81802009fe5e60f0f27dac3d21b789c5aae780fae30e0",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.11-amd/larp-v1.1.11-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.10",
+  "name": "v1.1.10 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T15:12:50Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.10",
+  "body": "## LARP `v1.1.10` \u2014 Windows (NVIDIA) + Linux/Proton `[Stable]`\n\n> **Shader Cache Impact from `v1.1.7`, `v1.1.8`, or `v1.1.9`: NONE**\n> Zero files in `crates/larp-shader/` or `shaders/` were modified. Drop-in instant update with zero shader recompilation.\n>\n> **AMD Radeon users:** Continue using [`v1",
+  "assets": [
+   {
+    "name": "larp-v1.1.10-linux-proton-FULL.zip",
+    "size": 132348578,
+    "digest": "sha256:052021d8c9987a87c58fa1bae4d097c9e3ae22909e1575207b882d1943048e11",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.10/larp-v1.1.10-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.10-linux-proton-UPDATE.zip",
+    "size": 16460436,
+    "digest": "sha256:4ba55e693c5f97d367153009cb9688b7e3b6097da5ebe0c7481f26039b4c6569",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.10/larp-v1.1.10-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.10-windows-nvidia-FULL.zip",
+    "size": 132314168,
+    "digest": "sha256:688cf22a48d1d628fdd318766f3a3d002fa575de70d3c1f1270c730445df1c42",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.10/larp-v1.1.10-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.10-windows-nvidia-UPDATE.zip",
+    "size": 16429553,
+    "digest": "sha256:8704b539dda6ee3acdfe56d22caa29b75b7232808f94572eb149b4a7579f20dc",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.10/larp-v1.1.10-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.9",
+  "name": "v1.1.9 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T14:26:11Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.9",
+  "body": "**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u2192 use the latest **-amd** pre-release (`v1.1.8-amd`).\n\n**Shader/pipeline cache (from v1.1.7 / v1.1.8): NONE** \u2014 zero shader-translator or replacement-shader changes. Existing Windows (`blobs-windows-v1-*`) and Linux/Proton caches are",
+  "assets": [
+   {
+    "name": "larp-v1.1.9-linux-proton-FULL.zip",
+    "size": 132530403,
+    "digest": "sha256:dbc99b2346bc7b37b6a4138920b5d9dc83eef3f0ffe334b2e991c1a1e331580f",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.9/larp-v1.1.9-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.9-linux-proton-UPDATE.zip",
+    "size": 16642261,
+    "digest": "sha256:8faf9a1c0d6f670f31c37925f00be59cb91f1d4dae6a5da7f1ef185be0941ace",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.9/larp-v1.1.9-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.9-windows-nvidia-FULL.zip",
+    "size": 132486380,
+    "digest": "sha256:ac27d77cfd84b78681371d32bf3314d9473f81fc3f9f05298253702bb014de4c",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.9/larp-v1.1.9-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.9-windows-nvidia-UPDATE.zip",
+    "size": 16601765,
+    "digest": "sha256:4997af919216d73ba301e2fbc41ff01aa9d26e53aa7329f0fa0b9d4ebe7286bf",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.9/larp-v1.1.9-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.8",
+  "name": "v1.1.8 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T11:40:42Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.8",
+  "body": "**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u2192 use the latest **-amd** pre-release instead.\n\n**Shader/pipeline cache (from v1.1.7): NONE** \u2014 zero shader-translator or replacement-shader changes. Existing `v1.1.7` Windows (`blobs-windows-v1-*`) and Linux/Proton caches are reused",
+  "assets": [
+   {
+    "name": "larp-v1.1.8-linux-proton-FULL.zip",
+    "size": 132501216,
+    "digest": "sha256:72bf8ab63a589803c94000156f3bca2b1e30f7b8ea873409f9cca5a63d724d54",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8/larp-v1.1.8-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.8-linux-proton-UPDATE.zip",
+    "size": 16613074,
+    "digest": "sha256:0127dff986227e301e77ba649e22ae43870ae07a5b2d865a04aebe805e41168a",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8/larp-v1.1.8-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.8-windows-nvidia-FULL.zip",
+    "size": 132472127,
+    "digest": "sha256:45523668daacac8fa91a00d6bd19509ed3a6eaa1ed8a78a7fefb103afbcc9d61",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8/larp-v1.1.8-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.8-windows-nvidia-UPDATE.zip",
+    "size": 16587512,
+    "digest": "sha256:9e9a48d5d127d0d4ae4bf8e7470940a3339a35f1a5ef502a5e70c9c7533cd700",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8/larp-v1.1.8-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.8-linux",
+  "name": "v1.1.8 - Linux/Proton [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T11:14:45Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.8-linux",
+  "body": "**Linux / Proton build (`linux-test` track) \u2014 for Linux / SteamOS / Proton + vkd3d-proton users only.** Windows NVIDIA \u2192 use **v1.1.7**; Windows AMD \u2192 use **v1.1.7-amd**.\n\n**Shader/pipeline cache (from v1.1.7): NONE** \u2014 no shader-translator or replacement-shader changes. Existing Linux/Proton caches",
+  "assets": [
+   {
+    "name": "larp-v1.1.8-linux-proton-FULL.zip",
+    "size": 132501216,
+    "digest": "sha256:72bf8ab63a589803c94000156f3bca2b1e30f7b8ea873409f9cca5a63d724d54",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8-linux/larp-v1.1.8-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.8-linux-proton-UPDATE.zip",
+    "size": 16613074,
+    "digest": "sha256:0127dff986227e301e77ba649e22ae43870ae07a5b2d865a04aebe805e41168a",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8-linux/larp-v1.1.8-linux-proton-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.8-amd",
+  "name": "v1.1.8 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T12:11:20Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.8-amd",
+  "body": "**AMD Radeon test build \u2014 download from this release, not the Stable v1.1.8.** NVIDIA and Linux/Proton \u2192 the v1.1.8 / v1.1.8-linux releases.\n\n**Shader/pipeline cache (from v1.1.7-amd): FULL** \u2014 the shader translator changed (`LARP_NO_LIVE_QUADS`). The first launch translates every shader again and r",
+  "assets": [
+   {
+    "name": "larp-v1.1.8-windows-amd-FULL.zip",
+    "size": 132509913,
+    "digest": "sha256:3b400bfd89cad0429574000f61e60307c3d0a04f92e4f56a51d05fbbfc94b571",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8-amd/larp-v1.1.8-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.8-windows-amd-UPDATE.zip",
+    "size": 16625298,
+    "digest": "sha256:b8758867dd912f51df9132c77ae85dce9454d75f62dd1cf9a4e7a8de7b40c8e5",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.8-amd/larp-v1.1.8-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.7",
+  "name": "v1.1.7 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T10:05:56Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.7",
+  "body": "**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u2192 use the **v1.1.7-amd** release instead.\n\n**Shader/pipeline cache (from v1.1.6): FULL on native Windows** \u2014 the compiled pipelines move to a folder scoped by adapter and driver (#376), so the first launch compiles every pipeline aga",
+  "assets": [
+   {
+    "name": "larp-v1.1.7-linux-proton-FULL.zip",
+    "size": 132477393,
+    "digest": "sha256:8b01d9ecb36b8ea07283a6d081278ef4e1546cdd08480155657d73265c839aed",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.7/larp-v1.1.7-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.7-linux-proton-UPDATE.zip",
+    "size": 16589251,
+    "digest": "sha256:866bb6378b7a0fd4f292897c7d26b5476770dc23dba34682c51c5e3986774882",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.7/larp-v1.1.7-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.7-windows-nvidia-FULL.zip",
+    "size": 132450717,
+    "digest": "sha256:92964d947ef356218b067406ed1c01f0be43aace68cd63b654e569dda2f0383a",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.7/larp-v1.1.7-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.7-windows-nvidia-UPDATE.zip",
+    "size": 16566102,
+    "digest": "sha256:7c5fea8ad74b18abfaefd03c113cf6e311fc6c641bcaa4a8bfbf09f5181195d9",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.7/larp-v1.1.7-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.7-amd",
+  "name": "v1.1.7 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T10:05:42Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.7-amd",
+  "body": "**AMD Radeon build \u2014 download from this release, not the main v1.1.7.** NVIDIA \u2192 main v1.1.7 release.\n\n**Shader/pipeline cache (from v1.1.6): FULL on native Windows** \u2014 the compiled pipelines move to a folder scoped by adapter and driver (#376), so the first launch compiles every pipeline again once",
+  "assets": [
+   {
+    "name": "larp-v1.1.7-windows-amd-FULL.zip",
+    "size": 132481015,
+    "digest": "sha256:b01db48a3ba8d136fd6dd1a929ca2f141180a31e9a15db1b037973d73b0e8f4e",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.7-amd/larp-v1.1.7-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.7-windows-amd-UPDATE.zip",
+    "size": 16596400,
+    "digest": "sha256:f256dca35d63d6e94441412009a30e6146cba30373a5827c78f2cd6120a070af",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.7-amd/larp-v1.1.7-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.6",
+  "name": "v1.1.6 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-06T00:01:24Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.6",
+  "body": "**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u2192 use the **v1.1.6-amd** release instead.\n\n**Shader/pipeline cache (from v1.1.5): FULL** \u2014 the shader translator changed (#240/#227) and all replacement shaders were rebuilt. First launch recompiles; skip this update if you don't wan",
+  "assets": [
+   {
+    "name": "larp-v1.1.6-linux-proton-FULL.zip",
+    "size": 132227158,
+    "digest": "sha256:ab33cc6254161677348bccf28a05ed103d204f888450badb5328f7b5a46125b1",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.6/larp-v1.1.6-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.6-linux-proton-UPDATE.zip",
+    "size": 16339016,
+    "digest": "sha256:fb6bc171985876a2757b93d28eca678ecbb22cbb2c7dd048cd8fdc5312cc9cb4",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.6/larp-v1.1.6-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.6-windows-nvidia-FULL.zip",
+    "size": 132203087,
+    "digest": "sha256:05085673fa30bb66be41a47a4c8bc010a8966e5ff83d64bdae4064233a4ffb20",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.6/larp-v1.1.6-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.6-windows-nvidia-UPDATE.zip",
+    "size": 16318472,
+    "digest": "sha256:675c8ae96f94ae5f59ef3890dd9874d895fed89f0ad48b03d9b82a857476d7df",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.6/larp-v1.1.6-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.6-amd",
+  "name": "v1.1.6 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-06T00:01:10Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.6-amd",
+  "body": "**AMD Radeon build \u2014 download from this release, not the main v1.1.6.** NVIDIA \u2192 main v1.1.6 release.\n\n**Shader/pipeline cache (from v1.1.5): FULL** \u2014 the shader translator changed (#240/#227) and all replacement shaders were rebuilt. First launch recompiles; skip this update if you don't want that ",
+  "assets": [
+   {
+    "name": "larp-v1.1.6-windows-amd-FULL.zip",
+    "size": 132225506,
+    "digest": "sha256:2538ca2b16a6c05194673cf915a10f6f984d8cd92c17ec0fbb44c0ca30aab044",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.6-amd/larp-v1.1.6-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.6-windows-amd-UPDATE.zip",
+    "size": 16340891,
+    "digest": "sha256:394b3a916ee2dc8aa42fc041b93bccdab6480c9c0572c80843345381e29946fd",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.6-amd/larp-v1.1.6-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.5",
+  "name": "v1.1.5 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-05T23:22:17Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.5",
+  "body": "**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u2192 use the **v1.1.5-amd** release instead.\n\n**Shader/pipeline cache (from v1.1.4): FULL** \u2014 the shader translator changed (#320, cross-page accesses). First launch recompiles; if you want to skip a recompile, stay on v1.1.4 \u2014 that's e",
+  "assets": [
+   {
+    "name": "larp-v1.1.5-linux-proton-FULL.zip",
+    "size": 127377040,
+    "digest": "sha256:5927cf4e6fab99bdd4aaadb91bebdc7c5905c934a6254f0565cf161579f2a28b",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.5/larp-v1.1.5-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.5-linux-proton-UPDATE.zip",
+    "size": 11488898,
+    "digest": "sha256:c70881bd449566569600bdda515e9a9543d70acc61d8538986ac9b5daff3e0a7",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.5/larp-v1.1.5-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.5-windows-nvidia-FULL.zip",
+    "size": 127064490,
+    "digest": "sha256:62e9477f5499152390046355c080b429e489cc37bb1ead79b32f007e74f30368",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.5/larp-v1.1.5-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.5-windows-nvidia-UPDATE.zip",
+    "size": 11179875,
+    "digest": "sha256:1df65a9bbf731c95dc62fdbcbec3f8a59540b210a46bc5460a336b1d5ef09cfb",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.5/larp-v1.1.5-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.5-amd",
+  "name": "v1.1.5 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-05T23:22:05Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.5-amd",
+  "body": "**AMD Radeon build \u2014 download from this release, not the main v1.1.5.** NVIDIA \u2192 main v1.1.5 release.\n\n**Shader/pipeline cache (from v1.1.4): FULL** \u2014 the shader translator changed (#320, cross-page accesses). First launch recompiles; if you want to skip a recompile, stay on v1.1.4 \u2014 that's exactly ",
+  "assets": [
+   {
+    "name": "larp-v1.1.5-windows-amd-FULL.zip",
+    "size": 127365001,
+    "digest": "sha256:1b92aa026675327d82925a55c15f4aaf20645a3ba3950170c79c3ca109661aeb",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.5-amd/larp-v1.1.5-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.5-windows-amd-UPDATE.zip",
+    "size": 11480386,
+    "digest": "sha256:383287e455271d9c12e1bc92f36026f8aaeca585f6d510373fa0dd0a85851fa2",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.5-amd/larp-v1.1.5-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.4",
+  "name": "v1.1.4 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-05T23:06:05Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.4",
+  "body": "**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u2192 use the **v1.1.4-amd** release instead.\n\n**Shader/pipeline cache (from v1.1.3): PARTIAL** \u2014 two replacement shaders changed (black ground tiles + dxc rename below); only their pipelines are recreated. Everything else is reused; no ",
+  "assets": [
+   {
+    "name": "larp-v1.1.4-linux-proton-FULL.zip",
+    "size": 127353537,
+    "digest": "sha256:9f146aa1a1b57ddddc5acc1e2cbf81b2339f36aa751e271a29abdfe7d844a879",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.4/larp-v1.1.4-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.4-linux-proton-UPDATE.zip",
+    "size": 11465395,
+    "digest": "sha256:38fd07bbadc7f9d7200fbe3891c22aa1d1ec4461ee50ca1e26be02409efd4392",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.4/larp-v1.1.4-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.4-windows-nvidia-FULL.zip",
+    "size": 127044267,
+    "digest": "sha256:ad7c72e0704ae3a6a0ca37ec94fe3e66392042456c7555c3fb4d2db7e3d2f107",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.4/larp-v1.1.4-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.4-windows-nvidia-UPDATE.zip",
+    "size": 11159652,
+    "digest": "sha256:9ddeba5fea035b2a46d31a1bd73625785bb5bd10bb619a1e0bd4546f310530f8",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.4/larp-v1.1.4-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.4-amd",
+  "name": "v1.1.4 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-05T23:05:52Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.4-amd",
+  "body": "**AMD Radeon build \u2014 download from this release, not the main v1.1.4.** (different larp.exe with AMD fixes). NVIDIA \u2192 main v1.1.4 release.\n\n**Shader/pipeline cache (from v1.1.3): PARTIAL** \u2014 two replacement shaders changed (black ground tiles + dxc rename below); only their pipelines are recreated. ",
+  "assets": [
+   {
+    "name": "larp-v1.1.4-windows-amd-FULL.zip",
+    "size": 127339605,
+    "digest": "sha256:46b5cb5b1b870d1b8075609bedc2f98d8caae30b6656ed451fc4ddbcc852486d",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.4-amd/larp-v1.1.4-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.4-windows-amd-UPDATE.zip",
+    "size": 11454990,
+    "digest": "sha256:6caf561d1c52c9c4f6a598fac835e972f9bad899331c8143be860594ace7e707",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.4-amd/larp-v1.1.4-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.3",
+  "name": "v1.1.3 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-05T22:46:25Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.3",
+  "body": "**Old build - use **v1.1.4** instead.** Kept only for rollback/bisecting.\n\n**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u256c\u00f4\u251c\u00d1\u251c\u00e5 use the **v1.1.3-amd** release instead.\n\n**Shader/pipeline cache (from v1.1.2): PARTIAL** \u256c\u00f4\u251c\u00e7\u251c\u2562 shader/pipeline cache reused (translator unchanged); o",
+  "assets": [
+   {
+    "name": "larp-v1.1.3-linux-proton-FULL.zip",
+    "size": 127346693,
+    "digest": "sha256:016c74193b6fa1a2a10685a37aaa81ba100455c1d359d2c5d05bc4862cd36ce7",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.3/larp-v1.1.3-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.3-linux-proton-UPDATE.zip",
+    "size": 11458551,
+    "digest": "sha256:15d20c914f685b80c94dcb5876a72fd68ab738e673b5ccf86f1969da16028fd3",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.3/larp-v1.1.3-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.3-windows-nvidia-FULL.zip",
+    "size": 127028699,
+    "digest": "sha256:f9d44e98a3c68a4bcfcd1c4153c72be28735534cc6c8dab7e275eadfae123e00",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.3/larp-v1.1.3-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.3-windows-nvidia-UPDATE.zip",
+    "size": 11144084,
+    "digest": "sha256:294d8ac2e42cfdee30874348cfc065104b687b70d4040a7eed1622bf703066d4",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.3/larp-v1.1.3-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.3-amd",
+  "name": "v1.1.3 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-05T22:46:12Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.3-amd",
+  "body": "**Old build - use **v1.1.4** instead.** Kept only for rollback/bisecting.\n\n**AMD Radeon build \u0393\u00c7\u00f6 download from this release, not the main v1.1.3** (different `larp.exe` with AMD fixes). NVIDIA \u0393\u00e5\u00c6 main v1.1.3 release.\n\n**Shader/pipeline cache (from v1.1.2-amd): PARTIAL** \u0393\u00c7\u00f6 shader/pipeline cache i",
+  "assets": [
+   {
+    "name": "larp-v1.1.3-windows-amd-FULL.zip",
+    "size": 127333244,
+    "digest": "sha256:08c70f182e505e999ce7515f67edc0d808c28b0d8d7f7c8e6cf1a80e83b55c71",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.3-amd/larp-v1.1.3-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.3-windows-amd-UPDATE.zip",
+    "size": 11448629,
+    "digest": "sha256:4f40340d4a912b27dd6312d2aad588d61e93248975da17bea397b86650d1476f",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.3-amd/larp-v1.1.3-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.2",
+  "name": "v1.1.2 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-05T23:08:07Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.2",
+  "body": "**Old build - use **v1.1.4** instead.** Kept only for rollback/bisecting.\n\n**Stable build for NVIDIA (Windows) and Linux/Proton.** AMD Radeon \u0393\u00e5\u00c6 use the **v1.1.2-amd** release below instead.\n\n### Download\n- NVIDIA, first install: `larp-v1.1.2-windows-nvidia-FULL.zip`\n- NVIDIA, updating: `larp-v1.1.",
+  "assets": [
+   {
+    "name": "larp-v1.1.2-linux-proton-FULL.zip",
+    "size": 127166338,
+    "digest": "sha256:cb893c1b8649ab746590c2f5e6630358c50134ba12afa597f8f480782734d130",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.2/larp-v1.1.2-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.2-linux-proton-UPDATE.zip",
+    "size": 11274199,
+    "digest": "sha256:9e6b760cc6a5c4e0c2f5d2b134feb08ba8b9dd65646b386dfc9490992eef0b2e",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.2/larp-v1.1.2-linux-proton-UPDATE.zip"
+   },
+   {
+    "name": "larp-v1.1.2-windows-nvidia-FULL.zip",
+    "size": 126846296,
+    "digest": "sha256:0c290518cf2ced26b20894d6415c3857da5a6a4ccc542c282589ba6479bdc4a3",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.2/larp-v1.1.2-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.2-windows-nvidia-UPDATE.zip",
+    "size": 10956144,
+    "digest": "sha256:5d00a181c5459b9938fec77be389eba8ce230be92cb2e9d711ac659f67ff0cd7",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.2/larp-v1.1.2-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.2-amd",
+  "name": "v1.1.2 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-05T23:08:21Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.2-amd",
+  "body": "**Old build - use **v1.1.4** instead.** Kept only for rollback/bisecting.\n\n**AMD Radeon build \u0393\u00c7\u00f6 download from this release, not the main v1.1.2** (different `larp.exe` with AMD fixes). NVIDIA \u0393\u00e5\u00c6 main v1.1.2 release.\n\n### Download\n- First install: `larp-v1.1.2-windows-amd-FULL.zip`\n- Updating: `la",
+  "assets": [
+   {
+    "name": "larp-v1.1.2-windows-amd-FULL.zip",
+    "size": 127153636,
+    "digest": "sha256:9e3ad3c418dddb76040a11e74207e6e8afb02ed38cb47d71aaf812318ece8aa7",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.2-amd/larp-v1.1.2-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.2-windows-amd-UPDATE.zip",
+    "size": 11263384,
+    "digest": "sha256:3ecf774e1885c5ece132c313ab729d7253b00dc470dd24740f14197e0399ee81",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.2-amd/larp-v1.1.2-windows-amd-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.1",
+  "name": "v1.1.1 - Windows (NVIDIA) + Linux/Proton [Stable]",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-05T20:51:41Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.1",
+  "body": "**Old build \u0393\u00c7\u00f6 use **v1.1.2** instead.** This release is kept only for rollback/bisecting. Its FULL/UPDATE zips still work, but it lacks the current fixes (input, FG pacing, lighting/wide-heap shaders).\n\n\n**Shader/pipeline cache (updating from v1.1.0): FULL** - the shader translator changed (#142/#",
+  "assets": [
+   {
+    "name": "larp-v1.1.1-linux-proton-FULL.zip",
+    "size": 126854410,
+    "digest": "sha256:952687fe2166952ecc23f8a29214444868ed24913fe6a51797181bced73504ba",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.1/larp-v1.1.1-linux-proton-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.1-windows-nvidia-FULL.zip",
+    "size": 126843609,
+    "digest": "sha256:4a189e1cd8c3f175121eeaaaa78df481e3a9644d07c0193b271473d2435510b9",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.1/larp-v1.1.1-windows-nvidia-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.1-windows-nvidia-UPDATE.zip",
+    "size": 5791048,
+    "digest": "sha256:77dc5bd2fdac7e0f34a85eab1e1048c0885bdf22e29e6be2877b2e4c71745f30",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.1/larp-v1.1.1-windows-nvidia-UPDATE.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.1.1-amd",
+  "name": "v1.1.1 - AMD Radeon [Test]",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-05T20:51:17Z",
+  "html_url": "https://github.com/larpcity/larp/releases/tag/v1.1.1-amd",
+  "body": "**Old build \u0393\u00c7\u00f6 use **v1.1.2-amd** instead.** This release is kept only for rollback/bisecting. Its FULL/UPDATE zips still work, but it lacks the current fixes (input, FG pacing, lighting/wide-heap shaders).\n\n\n**Shader/pipeline cache (updating from v1.1.0-amd): FULL** - the shader translator changed",
+  "assets": [
+   {
+    "name": "larp-v1.1.1-windows-amd-FULL.zip",
+    "size": 126843900,
+    "digest": "sha256:9eaa10ff36fe254030f283834a6f62a3510a01ccd88add070e917fefd4284647",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.1-amd/larp-v1.1.1-windows-amd-FULL.zip"
+   },
+   {
+    "name": "larp-v1.1.1-windows-amd-UPDATE.zip",
+    "size": 5791339,
+    "digest": "sha256:38f2854a8e6da1f21a280c4656cf1489408aca5f5a0874d0a5b46688ea8fe5de",
+    "browser_download_url": "https://github.com/larpcity/larp/releases/download/v1.1.1-amd/larp-v1.1.1-windows-amd-UPDATE.zip"
+   }
+  ]
+ }
+]
