@@ -83,7 +83,7 @@ def main(argv=None):
                 except updates.UpdateError as e:
                     print('Larp update skipped: %s' % e)
             if cfg['auto_pull']:
-                pull(larp, force=a.force, include_settings=inc)
+                pull(larp, force=a.force, include_settings=inc, skip_if_pc_newer=True)
             p, used = launcher.start(larp, cfg['game'], cfg['use_larp_scripts'])
             print('Game started%s. Waiting for it to close...' % (' (%s)' % used if used else ''))
             code = p.wait()

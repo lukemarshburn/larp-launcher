@@ -295,6 +295,17 @@ class NewerAndBackupTests(Base):
         self.assertIn('PC copy is NEWER', str(e.exception))
         self.assertIn('Hush Money', '\n'.join(self.logs))
 
+    def test_play_never_pulls_over_a_newer_pc_save(self):
+        S.pull(self.larp, connect=self.connect, log=self.log)
+        self.cloud.put('SARC0015', {'Save Game Data': asav(T0 - 3600, 'Older', body=b'x0'), 'Save Game Header': b'H0'})
+        def snap():
+            return {p: p.read_bytes() for p in Path(self.larp).rglob('*') if p.is_file()}
+        before = snap()
+        for force in (False, True):
+            msg = S.pull(self.larp, connect=self.connect, log=self.log, force=force, skip_if_pc_newer=True)
+            self.assertIn('PC save is newer', msg)
+            self.assertEqual(snap(), before)
+
     def test_pull_goes_ahead_when_xbox_copy_is_newer(self):
         S.pull(self.larp, connect=self.connect, log=self.log)
         self.cloud.put('SARC0015', {'Save Game Data': asav(T0 + 3600, 'Next', body=b'x2'), 'Save Game Header': b'H2'})

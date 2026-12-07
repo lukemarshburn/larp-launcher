@@ -121,5 +121,20 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(cli.main(['push', '--larp', str(self.larp)]), 3)
 
 
+
+class ConfigTests(unittest.TestCase):
+    def test_pull_is_off_by_default_and_old_configs_are_switched_off(self):
+        import json
+        tmp = Path(tempfile.mkdtemp())
+        os.environ['LOCALAPPDATA'] = str(tmp)
+        from larplauncher import config
+        self.assertFalse(config.load()['auto_pull'])
+        (tmp / 'LarpLauncher').mkdir(parents=True, exist_ok=True)
+        config.path().write_text(json.dumps({'auto_pull': True, 'testing_mode': True}))      # saved by v0.1/v0.2
+        self.assertFalse(config.load()['auto_pull'])
+        config.path().write_text(json.dumps({'auto_pull': True, 'config_version': 2}))       # chosen on purpose later
+        self.assertTrue(config.load()['auto_pull'])
+        shutil.rmtree(tmp, ignore_errors=True)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

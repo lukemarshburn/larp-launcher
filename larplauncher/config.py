@@ -9,7 +9,8 @@ DEFAULTS = {
     # Testing mode: nothing is ever written to the Xbox cloud (pushes and cloud restores are refused, and every
     # cloud connection is opened read-only). On by default; turning it off asks first.
     'testing_mode': True,
-    'auto_pull': True,           # pull from the Xbox before each game start
+    'auto_pull': False,          # pull from the Xbox before each game start (off by default; never over a newer PC save)
+    'config_version': 2,
     'auto_push': True,           # push to the Xbox after the game closes (never in testing mode)
     'include_settings': False,
     'use_larp_scripts': False,   # start series-x.cmd / series-s.cmd instead (the settings below are then ignored)
@@ -45,6 +46,9 @@ def load():
             cfg['game'].update({kk: vv for kk, vv in v.items() if kk in cfg['game']})
         elif k in cfg:
             cfg[k] = v
+    if saved and saved.get('config_version', 1) < 2:         # v0.1/v0.2 pulled by default: switch that off once
+        cfg['auto_pull'] = False
+        cfg['config_version'] = 2
     if not isinstance(cfg.get('testing_mode'), bool):       # anything unreadable counts as testing mode on
         cfg['testing_mode'] = True
     if cfg.get('larp_updates') not in ('auto', 'notify', 'off'):

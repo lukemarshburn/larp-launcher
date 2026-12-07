@@ -7,7 +7,8 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
-from . import config, launcher, updates
+from . import config, launcher, theme, updates
+from .theme import BAD, GOOD, MUTED, WARN
 from .sync import (NeedsConfirm, TestingMode, app_dir, backups_dir, larp_running, list_backups, pull, push,
                    restore)
 
@@ -38,22 +39,24 @@ class App:
     def __init__(self, root):
         self.root, self.cfg, self.q, self.busy = root, config.load(), queue.Queue(), False
         root.title(TITLE + ' - GTA VI')
-        root.geometry('860x680')
-        root.minsize(760, 560)
+        root.geometry('900x780')
+        root.minsize(800, 640)
+        theme.apply(root)
+        theme.Header(root, TITLE, 'GTA VI  \u00b7  VICE CITY, LEONIDA  \u00b7  XBOX SAVE SYNC').pack(fill='x')
 
-        top = ttk.Frame(root, padding=(10, 8, 10, 0))
+        top = ttk.Frame(root, padding=(10, 10, 10, 0), style='Top.TFrame')
         top.pack(fill='x')
-        ttk.Label(top, text='Larp folder:').pack(side='left')
+        ttk.Label(top, text='Larp folder:', style='Top.TLabel').pack(side='left')
         self.folder = tk.StringVar(value=self.cfg['larp'])
         e = ttk.Entry(top, textvariable=self.folder)
         e.pack(side='left', fill='x', expand=True, padx=6)
         e.bind('<FocusOut>', lambda _: self.refresh())
         ttk.Button(top, text='Browse...', command=self.browse).pack(side='left')
-        self.status = ttk.Label(root, padding=(10, 4), foreground='#555')
+        self.status = ttk.Label(root, padding=(10, 4), style='Top.TLabel')
         self.status.pack(fill='x')
 
         self.testing = tk.BooleanVar(value=self.cfg['testing_mode'])
-        self.banner = tk.Label(root, anchor='w', padx=10, pady=4, font=('Segoe UI', 9, 'bold'))
+        self.banner = tk.Label(root, anchor='w', padx=12, pady=5, font=('Segoe UI', 9, 'bold'))
         self.banner.pack(fill='x', padx=10)
 
         nb = ttk.Notebook(root)
@@ -63,11 +66,12 @@ class App:
         self.build_saves(nb)
         self.build_updates(nb)
 
-        self.log = scrolledtext.ScrolledText(root, height=12, state='disabled', font=('Consolas', 9))
+        self.log = scrolledtext.ScrolledText(root, height=10, state='disabled', font=theme.MONO)
+        theme.text_widget(self.log)
         self.log.pack(fill='both', expand=True, padx=10, pady=10)
         self.refresh()
-        self.say('Ready. Play pulls your Xbox save, starts Larp, and when the game closes pushes your PC progress back '
-                 '(not in testing mode).')
+        self.say('Ready. Play starts Larp and, when the game closes, pushes your PC progress back (not in testing mode). '
+                 'Pulling from the Xbox first is optional and never replaces a newer PC save.')
         root.after(100, self.drain)
         root.after(1500, self.startup_check)
 
@@ -77,8 +81,7 @@ class App:
         nb.add(f, text='  Play  ')
         left = ttk.Frame(f)
         left.pack(side='left', fill='y')
-        ttk.Style().configure('Play.TButton', font=('Segoe UI', 16, 'bold'), padding=(30, 14))
-        self.play_btn = ttk.Button(left, text='PLAY', style='Play.TButton', command=self.play)
+        self.play_btn = theme.play_button(left, self.play)
         self.play_btn.pack(anchor='w')
         self.console = tk.StringVar(value=self.cfg['game']['console'])
         cf = ttk.Frame(left)
@@ -92,7 +95,9 @@ class App:
         right.pack(side='left', fill='both', expand=True, padx=(30, 0))
         self.auto_pull = tk.BooleanVar(value=self.cfg['auto_pull'])
         self.auto_push = tk.BooleanVar(value=self.cfg['auto_push'])
-        ttk.Checkbutton(right, text='Pull my save from the Xbox before playing', variable=self.auto_pull,
+        ttk.Label(right, text='XBOX SAVE SYNC', style='Head.TLabel').pack(anchor='w', pady=(0, 4))
+        ttk.Checkbutton(right, text='Pull my save from the Xbox before playing (skipped if the PC save is newer)',
+                        variable=self.auto_pull,
                         command=self.store).pack(anchor='w')
         self.push_chk = ttk.Checkbutton(right, text='Push my save to the Xbox after the game closes',
                                         variable=self.auto_push, command=self.store)
@@ -137,14 +142,15 @@ class App:
                         variable=self.scripts).pack(side='left', padx=14)
         ttk.Label(f, text='More settings, one LARP_NAME=value per line (see docs/environment-variables.md in the Larp '
                   'repo):').pack(anchor='w', pady=(8, 2))
-        self.extra = tk.Text(f, height=3, font=('Consolas', 9))
+        self.extra = tk.Text(f, height=3, font=theme.MONO)
+        theme.text_widget(self.extra)
         self.extra.insert('1.0', g.get('extra_env') or '')
         self.extra.pack(fill='x')
         bottom = ttk.Frame(f)
         bottom.pack(fill='x', pady=(8, 0))
-        ttk.Button(bottom, text='Save settings', command=lambda: self.store(say=True)).pack(side='left')
+        ttk.Button(bottom, text='Save settings', style='Accent.TButton', command=lambda: self.store(say=True)).pack(side='left')
         ttk.Label(bottom, text='A value set here wins over the same row in the F10 menu; "Game default" leaves it to '
-                  'F10.', foreground='#555').pack(side='left', padx=10)
+                  'F10.', foreground=MUTED).pack(side='left', padx=10)
         nv = ttk.Frame(f)
         nv.pack(fill='x', pady=(8, 0))
         ttk.Label(nv, text='NVIDIA shader heap fix (once, asks for admin):').pack(side='left')
@@ -168,7 +174,7 @@ class App:
         self.inc = tk.BooleanVar(value=self.cfg['include_settings'])
         ttk.Checkbutton(f, text="Also copy the game's settings container (console and PC settings differ; usually off)",
                         variable=self.inc, command=self.store).pack(anchor='w', pady=(10, 0))
-        ttk.Label(f, foreground='#555', wraplength=780, justify='left', text=(
+        ttk.Label(f, foreground=MUTED, wraplength=780, justify='left', text=(
             'Before pulling: save on the Xbox, quit GTA VI to the Home screen, and wait about a minute for it to sync. '
             'Before anything is overwritten, the newer copy is checked and the side being changed is backed up (and '
             'the backup checked). Pushing closes GTA VI on the Xbox if it is running there.')).pack(anchor='w', pady=(10, 0))
@@ -210,8 +216,9 @@ class App:
             row=2, column=1, columnspan=3, sticky='w', padx=(8, 0), pady=(4, 0))
         ttk.Label(f, text='Release notes:').pack(anchor='w', pady=(10, 2))
         self.notes = scrolledtext.ScrolledText(f, height=7, wrap='word', font=('Segoe UI', 9), state='disabled')
+        theme.text_widget(self.notes)
         self.notes.pack(fill='x')
-        ttk.Label(f, foreground='#555', wraplength=780, justify='left', text=(
+        ttk.Label(f, foreground=MUTED, wraplength=780, justify='left', text=(
             'Updates come from github.com/larpcity/larp/releases (the UPDATE zip for your card). The download is '
             'checked against GitHub\'s SHA-256; your data, cache, options.ini, controls.ini and game-dir.txt are never '
             'touched; every replaced file is backed up first, and a failed update is undone by itself.')
@@ -243,22 +250,22 @@ class App:
         self.banner.configure(
             text=('TESTING MODE: nothing is sent to the Xbox. PC progress stays in Larp.' if t else
                   'Xbox sync ON: after you play, your PC save is pushed to the Xbox cloud (backed up first).'),
-            bg='#f5a623' if t else '#2e7d32', fg='black' if t else 'white')
+            bg=theme.ORANGE if t else theme.TEAL, fg='#1b0b2e')
         self.push_chk.configure(state='disabled' if t else 'normal')
         self.sync_buttons[1].configure(state='disabled' if t or self.busy else 'normal')
         larp = self.folder.get().strip().strip('"')
         self.status.unbind('<Button-1>')
         if not larp:
-            self.status.configure(text='Choose your Larp folder (the one with series-x.cmd).', foreground='#b00')
+            self.status.configure(text='Choose your Larp folder (the one with series-x.cmd).', foreground=BAD)
             return
         problems = launcher.check_install(larp)
         if not problems:
-            self.status.configure(text='Ready. Game: %s' % launcher.game_dir(larp), foreground='#2e7d32')
+            self.status.configure(text='Ready. Game: %s' % launcher.game_dir(larp), foreground=GOOD)
         elif (Path(larp) / 'bin' / 'larp.exe').is_file():      # only the game folder is missing
-            self.status.configure(text=problems[0] + '  -> click here to choose it', foreground='#b00')
+            self.status.configure(text=problems[0] + '  -> click here to choose it', foreground=BAD)
             self.status.bind('<Button-1>', lambda _: self.choose_game())
         else:
-            self.status.configure(text=' '.join(problems), foreground='#b00')
+            self.status.configure(text=' '.join(problems), foreground=BAD)
 
     def toggle_testing(self):
         if not self.testing.get():
@@ -323,7 +330,8 @@ class App:
 
     def set_busy(self, busy):
         self.busy = busy
-        self.play_btn.configure(state='disabled' if busy else 'normal', text='PLAYING...' if busy else 'PLAY')
+        self.play_btn.configure(state='disabled' if busy else 'normal', text='PLAYING...' if busy else '\u25B6  PLAY',
+                                bg='#8a2a5c' if busy else theme.PINK)
         self.sync_buttons[0].configure(state='disabled' if busy else 'normal')
         for b in self.upd_buttons:
             b.configure(state='disabled' if busy else 'normal')
@@ -370,12 +378,12 @@ class App:
             inst['label'], '  (a build for another graphics card)' if inst.get('wrong_gpu') else ''))
         lt = res['latest']
         if not lt:
-            self.upd_latest.configure(text='Latest for your GPU: no release with a matching UPDATE zip', foreground='#b00')
+            self.upd_latest.configure(text='Latest for your GPU: no release with a matching UPDATE zip', foreground=BAD)
             notes = ''
         else:
             self.upd_latest.configure(text='Latest for your GPU: %s (%s, %s)%s' % (
                 lt['tag'], lt['asset'], (lt['published'] or '')[:10], '  -> UPDATE AVAILABLE' if res['available'] else
-                '  (up to date)'), foreground='#b45f06' if res['available'] else '#2e7d32')
+                '  (up to date)'), foreground=WARN if res['available'] else GOOD)
             notes = updates.short_notes(lt['notes'])
         self.notes.configure(state='normal')
         self.notes.delete('1.0', 'end')
@@ -476,7 +484,7 @@ class App:
             if c['auto_pull']:
                 self.say('\n=== PULL before playing ===')
                 try:
-                    pull(larp, force=False, include_settings=inc, log=self.say)
+                    pull(larp, force=False, include_settings=inc, log=self.say, skip_if_pc_newer=True)
                 except NeedsConfirm as e:
                     self.say('STOPPED: %s' % e)
                     a = self.ask('askyesnocancel', '%s\n\nYes: pull anyway (PC saves are backed up first)\n'

@@ -252,8 +252,11 @@ def open_cloud(log, xuid='', writable=False):
 
 
 # ------------------------------------------------------------------ pull
-def pull(larp_folder, *, harvest=None, force=False, include_settings=False, log=print, connect=None):
-    """Cloud (or an ardax12 export folder) -> Larp. Returns a summary string."""
+def pull(larp_folder, *, harvest=None, force=False, include_settings=False, log=print, connect=None,
+         skip_if_pc_newer=False):
+    """Cloud (or an ardax12 export folder) -> Larp. Returns a summary string.
+    skip_if_pc_newer: when any PC save is newer than the Xbox copy, pull nothing at all (not even with force) and
+    return a message saying so; Play uses this so the PC save is never replaced by an older Xbox one."""
     if larp_running():
         raise SyncError('Larp is running. Quit GTA VI on the PC first.')
     data_dir = find_data_dir(larp_folder)
@@ -287,6 +290,10 @@ def pull(larp_folder, *, harvest=None, force=False, include_settings=False, log=
     pc_newer, _ = compare(to_write, local, cloud, log)
     unsynced = [n for n in to_write if n in local and hashes(local[n]) != (known.get(n) or {}).get('larp')
                 and n not in pc_newer]
+    if pc_newer and skip_if_pc_newer:
+        msg = 'Not pulling: the PC save is newer than the Xbox one (%s). Playing with the PC save.' % ', '.join(pc_newer)
+        log(msg)
+        return msg
     stop = []
     if pc_newer:
         stop.append('the PC copy is NEWER for: %s' % ', '.join(pc_newer))
