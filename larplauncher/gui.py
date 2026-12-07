@@ -60,16 +60,17 @@ class App:
         self.banner = tk.Label(root, anchor='w', padx=12, pady=5, font=('Segoe UI', 9, 'bold'))
         self.banner.pack(fill='x', padx=10)
 
+        # the log is packed first (at the bottom) so it always keeps its space; the tabs get the rest
+        self.log = scrolledtext.ScrolledText(root, height=6, state='disabled', font=theme.MONO)
+        theme.text_widget(self.log)
+        self.log.pack(side='bottom', fill='x', padx=10, pady=10)
         nb = ttk.Notebook(root)
-        nb.pack(fill='both', expand=False, padx=10, pady=(6, 0))
+        nb.pack(fill='both', expand=True, padx=10, pady=(6, 0))
         self.build_play(nb)
         self.build_settings(nb)
         self.build_saves(nb)
         self.build_updates(nb)
 
-        self.log = scrolledtext.ScrolledText(root, height=6, state='disabled', font=theme.MONO)
-        theme.text_widget(self.log)
-        self.log.pack(fill='both', expand=True, padx=10, pady=10)
         self.refresh()
         self.say('Ready. Play starts Larp and, when the game closes, pushes your PC progress back (not in testing mode). '
                  'Pulling from the Xbox first is optional and never replaces a newer PC save.')
