@@ -152,9 +152,8 @@ class App:
         ttk.Checkbutton(opts, text='Play the intro video', variable=self.intro).pack(side='left')
         ttk.Button(opts, text='Save settings', style='Accent.TButton', command=lambda: self.store(say=True)).pack(
             side='right')
-        ttk.Label(f, text='More settings, one LARP_NAME=value per line (Larp docs/environment-variables.md). A value '
-                  'set on this tab wins over the F10 menu; "Game default" leaves it to F10.', style='Muted.TLabel',
-                  wraplength=840, justify='left').pack(anchor='w', pady=(6, 2))
+        ttk.Label(f, text='More settings, one LARP_NAME=value per line.  Values here win over F10; '
+                  '"Game default" leaves it to F10.', style='Muted.TLabel').pack(anchor='w', pady=(6, 2))
         self.extra = tk.Text(f, height=2, font=theme.MONO)
         theme.text_widget(self.extra)
         self.extra.insert('1.0', g.get('extra_env') or '')
