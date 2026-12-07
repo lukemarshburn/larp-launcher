@@ -48,7 +48,8 @@ Other details:
 ## Setup
 - Windows 10 or 11 and a Larp install (the folder with `series-x.cmd`).
 - For Xbox sync, the **Xbox app**, signed in to the account you play GTA VI on. Sign-in goes through the Xbox app, the same way Save Garage's "Xbox cloud saves" does: no password is typed here and no token is stored.
-- To run it, either install **Python 3.10+** from python.org and double-click `LarpLauncher.cmd`, or build a standalone exe once with `powershell -ExecutionPolicy Bypass -File .\build_exe.ps1` (the result is `dist\LarpLauncher.exe`).
+- To run it, download **LarpLauncher.exe** from the repo's [Releases](../../releases) page; it needs no Python. Windows SmartScreen may warn because it isn't code-signed: click **More info → Run anyway**, and check it against `SHA256SUMS.txt` if you like. Or run from source: install **Python 3.10+** from python.org and double-click `LarpLauncher.cmd`.
+- New releases: push a tag like `v0.2.0`. GitHub Actions then builds the exe on Windows, runs the tests and a smoke test, and publishes it (`.github/workflows/release.yml`).
 
 ### Before each session
 - **Pull:** on the Xbox, save, quit GTA VI to the Home screen, and wait about a minute for it to sync.
