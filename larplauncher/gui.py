@@ -108,6 +108,15 @@ class App:
         ttk.Separator(right).pack(fill='x', pady=8)
         ttk.Checkbutton(right, text='Testing mode (never send anything to the Xbox)', variable=self.testing,
                         command=self.toggle_testing).pack(anchor='w')
+        ttk.Label(right, text='LAUNCH', style='Head.TLabel').pack(anchor='w', pady=(12, 4))
+        self.scripts = tk.BooleanVar(value=self.cfg['use_larp_scripts'])
+        ttk.Checkbutton(right, text="Use Larp's own series-x/s.cmd instead (Game settings are then ignored)",
+                        variable=self.scripts, command=self.store).pack(anchor='w')
+        nv = ttk.Frame(right)
+        nv.pack(anchor='w', pady=(6, 0))
+        ttk.Label(nv, text='NVIDIA shader heap fix (once, asks for admin):').pack(side='left', padx=(0, 6))
+        ttk.Button(nv, text='12 GB+ cards', command=lambda: self.nv(2048)).pack(side='left')
+        ttk.Button(nv, text='8-10 GB cards', command=lambda: self.nv(1024)).pack(side='left', padx=6)
         row = ttk.Frame(right)
         row.pack(anchor='w', pady=(10, 0))
         ttk.Button(row, text='Open Larp folder', command=lambda: self.open(self.folder.get())).pack(side='left')
@@ -138,26 +147,18 @@ class App:
             ttk.Entry(nums, textvariable=v, width=7).grid(row=0, column=2 * j + 1, sticky='w')
             self.vars[key] = v
         self.intro = tk.BooleanVar(value=bool(g.get('intro')))
-        self.scripts = tk.BooleanVar(value=self.cfg['use_larp_scripts'])
         opts = ttk.Frame(f)
         opts.pack(fill='x', pady=(8, 0))
         ttk.Checkbutton(opts, text='Play the intro video', variable=self.intro).pack(side='left')
-        ttk.Checkbutton(opts, text="Use Larp's own series-x/s.cmd instead (the settings here are then ignored)",
-                        variable=self.scripts).pack(side='left', padx=14)
-        ttk.Label(f, text='More settings, one LARP_NAME=value per line (see docs/environment-variables.md in the Larp '
-                  'repo):').pack(anchor='w', pady=(8, 2))
+        ttk.Button(opts, text='Save settings', style='Accent.TButton', command=lambda: self.store(say=True)).pack(
+            side='right')
+        ttk.Label(f, text='More settings, one LARP_NAME=value per line (Larp docs/environment-variables.md). A value '
+                  'set on this tab wins over the F10 menu; "Game default" leaves it to F10.', style='Muted.TLabel',
+                  wraplength=840, justify='left').pack(anchor='w', pady=(6, 2))
         self.extra = tk.Text(f, height=2, font=theme.MONO)
         theme.text_widget(self.extra)
         self.extra.insert('1.0', g.get('extra_env') or '')
         self.extra.pack(fill='x')
-        bottom = ttk.Frame(f)
-        bottom.pack(fill='x', pady=(8, 0))
-        ttk.Button(bottom, text='Save settings', style='Accent.TButton', command=lambda: self.store(say=True)).pack(side='left')
-        ttk.Label(bottom, text='NVIDIA shader heap fix (once, admin):', style='Muted.TLabel').pack(side='left', padx=(18, 6))
-        ttk.Button(bottom, text='12 GB+ cards', command=lambda: self.nv(2048)).pack(side='left')
-        ttk.Button(bottom, text='8-10 GB cards', command=lambda: self.nv(1024)).pack(side='left', padx=6)
-        ttk.Label(f, text='A value set here wins over the same row in the F10 menu; "Game default" leaves it to F10.',
-                  style='Muted.TLabel').pack(anchor='w', pady=(4, 0))
 
     def build_saves(self, nb):
         f = ttk.Frame(nb, padding=12)
