@@ -1,0 +1,67 @@
+name: Build Windows exe
+
+# Push a tag like v0.1.0 to build LarpLauncher.exe on Windows and publish it as a release.
+# Run it by hand (Actions -> Build Windows exe -> Run workflow) to build without releasing.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Tests
+        run: |
+          python tests/test_sync.py
+          python tests/test_launcher.py
+
+      - name: Build LarpLauncher.exe
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --noconfirm --onefile --windowed --name LarpLauncher `
+            --add-data "larplauncher\windows;larplauncher\windows" `
+            --collect-submodules larplauncher `
+            LarpLauncher.py
+
+      - name: Smoke test the exe
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'appdata'
+          # A windowed exe has no console: check the exit codes. config must run (0); push must be refused
+          # by testing mode (3), which is on by default.
+          $p = Start-Process dist\LarpLauncher.exe -ArgumentList 'config' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "config exited $($p.ExitCode)" }
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\Larp" | Out-Null
+          $p = Start-Process dist\LarpLauncher.exe -ArgumentList 'push','--larp',"$env:RUNNER_TEMP\Larp" -Wait -PassThru
+          if ($p.ExitCode -ne 3) { throw "push in testing mode exited $($p.ExitCode), expected 3" }
+          # the bundled Xbox broker scripts must be inside the exe
+          python -c "import zlib,sys; d=open('dist/LarpLauncher.exe','rb').read(); sys.exit(0 if b'native_storage_broker.ps1' in d else 1)"
+          (Get-FileHash dist\LarpLauncher.exe -Algorithm SHA256).Hash.ToLower() + '  LarpLauncher.exe' | Out-File -Encoding ascii dist\SHA256SUMS.txt
+          Get-Content dist\SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LarpLauncher
+          path: |
+            dist/LarpLauncher.exe
+            dist/SHA256SUMS.txt
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" dist/LarpLauncher.exe dist/SHA256SUMS.txt
+          --title "Larp Launcher ${{ github.ref_name }}"
+          --notes "Windows build of Larp Launcher. Testing mode is ON by default: nothing is sent to the Xbox until you turn it off. Not code-signed, so Windows SmartScreen may warn: More info -> Run anyway. Check the file against SHA256SUMS.txt."
+          --prerelease
