@@ -1,5 +1,5 @@
 # Own-user protected IPC. Native credentials stay inside the Xbox package process.
-# Signs and sends only: GETs of this account's Title Hub history, and requests under GTA VI's Connected Storage for this
+# Signs and sends only: GETs of this account's Title Hub history, and requests under the game's Connected Storage for this
 # account. Exits when Save Garage closes the pipe, or after a minute if nothing connects.
 param([Parameter(Mandatory=$true)][ValidatePattern('^[^"\r\n]+$')][string]$Metadata,
       [Parameter(Mandatory=$true)][ValidatePattern('^XboxSaveTransfer-[0-9a-f]{32}$')][string]$PipeName,
@@ -10,9 +10,9 @@ $manager = $null
 $pipe = $null
 $client = $null
 function Save-State { $script:state | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $ReadyFile -Encoding UTF8 }
-# GTA VI's title (0x7952987A): every Xbox SCID ends in its title ID. The all-zero SCID is the sign-in session's, which
+# The game's title (0x7952987A): every Xbox SCID ends in its title ID. The all-zero SCID is the sign-in session's, which
 # reaches no storage at all.
-$gta6ScidSuffix = '7952987a'
+$titleScidSuffix = '7952987a'
 $zeroScid = '00000000-0000-0000-0000-000000000000'
 function Test-BrokerUrl([string]$url) {
     # Raw checks first: [Uri] would quietly resolve '..' segments and decode escapes before any prefix comparison.
@@ -72,7 +72,7 @@ try {
     $target = Get-Content -LiteralPath $Metadata -Raw | ConvertFrom-Json
     $scid = ([string]$target.scid).ToLowerInvariant()
     if ($scid -notmatch '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') { throw 'Invalid SCID' }
-    if ($scid -ne $zeroScid -and -not $scid.EndsWith($gta6ScidSuffix)) { throw 'Only GTA VI cloud storage is permitted' }
+    if ($scid -ne $zeroScid -and -not $scid.EndsWith($titleScidSuffix)) { throw 'Only the game''s own cloud storage is permitted' }
     if ($target.xuid -and [string]$target.xuid -notmatch '^[0-9]{1,20}$') { throw 'Invalid XUID' }
     $target.scid = $scid
     Add-Type -AssemblyName System.Runtime.WindowsRuntime

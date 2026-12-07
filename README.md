@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.png" alt="Larp Launcher" width="480"></p>
 
-A Windows launcher for **GTA VI on PC through [Larp](https://github.com/larpcity/larp)** (the CNF build), with Xbox cloud save sync built in.
+A Windows launcher for **[Larp](https://github.com/larpcity/larp)** (the CNF build), with Xbox cloud save sync built in.
 
 <p align="center"><img src="docs/screenshot-play.png" alt="The Play tab" width="720"></p>
 
@@ -57,13 +57,13 @@ Other details:
 
 ## Setup
 - Windows 10 or 11 and a Larp install (the folder with `series-x.cmd`).
-- For Xbox sync, the **Xbox app**, signed in to the account you play GTA VI on. Sign-in goes through the Xbox app, the same way Save Garage's "Xbox cloud saves" does: no password is typed here and no token is stored.
+- For Xbox sync, the **Xbox app**, signed in to the account you play the game on. Sign-in goes through the Xbox app, the same way Save Garage's "Xbox cloud saves" does: no password is typed here and no token is stored.
 - To run it, download **LarpLauncher.exe** from the repo's [Releases](../../releases) page; it needs no Python. Windows SmartScreen may warn because it isn't code-signed: click **More info → Run anyway**, and check it against `SHA256SUMS.txt` if you like. Or run from source: install **Python 3.10+** from python.org and double-click `LarpLauncher.cmd`.
 - New releases: push a tag like `v0.2.0`. GitHub Actions then builds the exe on Windows, runs the tests and a smoke test, and publishes it (`.github/workflows/release.yml`).
 
 ### Before each session
-- **Pull:** on the Xbox, save, quit GTA VI to the Home screen, and wait about a minute for it to sync.
-- **Push:** GTA VI must be closed on the PC (the launcher waits for that). If GTA VI is running on the Xbox, pushing closes it there.
+- **Pull:** on the Xbox, save, quit the game to the Home screen, and wait about a minute for it to sync.
+- **Push:** The game must be closed on the PC (the launcher waits for that). If the game is running on the Xbox, pushing closes it there.
 
 ### Command line
 ```
@@ -84,7 +84,7 @@ After a safety stop, add `--force` to go ahead. Testing mode can't be forced pas
 
 ## Credits and licence
 GPL-3.0 (see LICENSE).
-- `larplauncher/windows/*.ps1` are unchanged from [Save Garage](https://github.com/NotHGM/save-garage) (engine/xbox_cloud/windows), by LotteWS, GPL-3.0. `broker.py` and `cloud.py` follow LotteWS's native_bridge.py, storage.py and uploads.py. The save-header offsets follow Save Garage's xboxsave.py.
+- `larplauncher/windows/*.ps1` come from [Save Garage](https://github.com/NotHGM/save-garage) (engine/xbox_cloud/windows), by LotteWS, GPL-3.0, with only comment and message wording changed. `broker.py` and `cloud.py` follow LotteWS's native_bridge.py, storage.py and uploads.py. The save-header offsets follow Save Garage's xboxsave.py.
 - The launch steps and save layout follow [larpcity/larp](https://github.com/larpcity/larp) (`bin/launch.ps1`, `crates/larp-hle/src/modules/xgamesave.rs`; GPL-3.0-or-later).
 - Export-folder reading follows the format of [ardax12/xbox-cloud-save-downloader](https://github.com/ardax12/xbox-cloud-save-downloader) (MIT).
 

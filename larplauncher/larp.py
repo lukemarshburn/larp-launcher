@@ -104,8 +104,8 @@ def current(folder):
 
 class LarpSaves:
     def __init__(self, data_dir, scid):
-        """data_dir: Larp's data folder (the one holding 7952987A). scid: GTA VI's SCID, used when Larp has no
-        save folder yet; an existing folder for GTA VI is used as it is."""
+        """data_dir: Larp's data folder (the one holding 7952987A). scid: the game's SCID, used when Larp has no
+        save folder yet; an existing folder for the game is used as it is."""
         self.data_dir = Path(data_dir)
         user = self.data_dir / TITLE / 'saves' / USER
         found = [p for p in user.iterdir() if p.is_dir() and p.name.lower().endswith('7952987a')] if user.is_dir() else []

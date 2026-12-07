@@ -9,7 +9,7 @@ from .sync import (NeedsConfirm, SyncError, TestingMode, app_dir, backups_dir, l
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='larplauncher', description='Larp launcher for GTA VI, with Xbox cloud save sync.')
+    ap = argparse.ArgumentParser(prog='larplauncher', description='Larp launcher with Xbox cloud save sync.')
     ap.add_argument('command', nargs='?', default='gui',
                     choices=['gui', 'play', 'pull', 'push', 'restore', 'backups', 'config', 'larp-update'])
     ap.add_argument('--larp', help='your Larp folder (the one with series-x.cmd); remembered')

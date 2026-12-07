@@ -16,7 +16,7 @@ larp = tmp / 'Larp'
 shutil.copy(ROOT / 'tests' / 'fixtures' / 'launch-v1.2.2.ps1', larp / 'bin' / 'launch.ps1')
 (larp / 'bin' / 'larp.exe').write_bytes(b'MZ')
 (larp / 'BUILD.txt').write_text('LARP v1.2.2 (UPDATE - Windows NVIDIA (main))\n')
-game = tmp / 'GTA6'
+game = tmp / 'Game'
 game.mkdir()
 (game / 'game_scarlett_master.exe').write_bytes(b'MZ')
 (larp / 'game-dir.txt').write_text(str(game) + '\n')

@@ -49,7 +49,7 @@ class UpdateTests(unittest.TestCase):
         (self.larp / 'bin' / 'launch.ps1').write_text('# launch old')
         (self.larp / 'BUILD.txt').write_text('LARP v1.2.2 (UPDATE - Windows NVIDIA (main))\n')
         for p, data in {'data/7952987A/saves/x': b'SAVE', 'cache/pipelines/p': b'CACHE', 'options.ini': b'frame_rate=40',
-                        'controls.ini': b'mine', 'game-dir.txt': b'D:\\GTA6'}.items():
+                        'controls.ini': b'mine', 'game-dir.txt': b'D:\\Game'}.items():
             (self.larp / p).parent.mkdir(parents=True, exist_ok=True)
             (self.larp / p).write_bytes(data)
         self.backups, self.downloads = self.tmp / 'backups', self.tmp / 'downloads'
@@ -105,7 +105,7 @@ class UpdateTests(unittest.TestCase):
         self.assertTrue((self.larp / 'bin' / 'shader-replace' / 'abc.views').is_file())
         self.assertFalse((self.larp / 'INSTALL-UPDATE.txt').exists())
         for p, data_ in {'data/7952987A/saves/x': b'SAVE', 'cache/pipelines/p': b'CACHE', 'options.ini': b'frame_rate=40',
-                         'controls.ini': b'mine', 'game-dir.txt': b'D:\\GTA6'}.items():
+                         'controls.ini': b'mine', 'game-dir.txt': b'D:\\Game'}.items():
             self.assertEqual((self.larp / p).read_bytes(), data_, p)
         self.assertFalse(list(self.downloads.glob('*.zip')), 'the download is removed after installing')
         rb = U.rollbacks(self.backups)

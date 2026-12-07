@@ -5,7 +5,7 @@
 
 windows/launch_xbox_app_broker.ps1 starts windows/native_storage_broker.ps1 inside the Xbox app's package
 (Invoke-CommandInDesktopPackage). There the Xbox app's sign-in library signs each request. The broker answers on a
-named pipe only this Windows user can open, and only for the account's Title Hub history and GTA VI's own Connected
+named pipe only this Windows user can open, and only for the account's Title Hub history and the game's own Connected
 Storage. No password, token or cookie reaches this process or the disk."""
 import io
 import json
@@ -40,14 +40,14 @@ def powershell():
 
 
 KNOWN = {
-    'No Xbox app account is signed in': 'Sign in to the Xbox app on this PC with the account you play GTA VI on.',
+    'No Xbox app account is signed in': 'Sign in to the Xbox app on this PC with the account you play the game on.',
     'Selected Xbox app account mismatch': 'The Xbox app is signed in to a different account than before.',
     'Native authentication timed out': 'The Xbox app sign-in did not answer. Open the Xbox app, check you are signed in, and try again.',
 }
 
 
 class NativeBroker:
-    """One broker process. scid=None signs in for Title Hub only (to find GTA VI); a GTA VI SCID and XUID open its
+    """One broker process. scid=None signs in for Title Hub only (to find the game); the game's SCID and XUID open its
     Connected Storage."""
 
     def __init__(self, scid=None, xuid=''):

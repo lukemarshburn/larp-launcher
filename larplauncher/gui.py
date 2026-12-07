@@ -38,13 +38,13 @@ NUMBERS = {'stream_budget': 'Stream budget (MB, blank = options.ini)', 'hdr_pape
 class App:
     def __init__(self, root):
         self.root, self.cfg, self.q, self.busy = root, config.load(), queue.Queue(), False
-        root.title(TITLE + ' - GTA VI')
+        root.title(TITLE)
         sh = root.winfo_screenheight()
         root.geometry('900x%d' % max(min(780, sh - 90), 600))     # leave room for the taskbar on 768p screens
         root.minsize(800, 600)
         theme.apply(root)
         theme.set_icon(root)
-        theme.Header(root, TITLE, 'GTA VI  \u00b7  VICE CITY\nXBOX SAVE SYNC').pack(fill='x')
+        theme.Header(root, TITLE, 'VICE CITY  \u00b7  LEONIDA\nXBOX SAVE SYNC').pack(fill='x')
 
         top = ttk.Frame(root, padding=(10, 10, 10, 0), style='Top.TFrame')
         top.pack(fill='x')
@@ -177,9 +177,9 @@ class App:
         ttk.Checkbutton(f, text="Also copy the game's settings container (console and PC settings differ; usually off)",
                         variable=self.inc, command=self.store).pack(anchor='w', pady=(10, 0))
         ttk.Label(f, foreground=MUTED, wraplength=780, justify='left', text=(
-            'Before pulling: save on the Xbox, quit GTA VI to the Home screen, and wait about a minute for it to sync. '
+            'Before pulling: save on the Xbox, quit the game to the Home screen, and wait about a minute for it to sync. '
             'Before anything is overwritten, the newer copy is checked and the side being changed is backed up (and '
-            'the backup checked). Pushing closes GTA VI on the Xbox if it is running there.')).pack(anchor='w', pady=(10, 0))
+            'the backup checked). Pushing closes the game on the Xbox if it is running there.')).pack(anchor='w', pady=(10, 0))
 
     def build_updates(self, nb):
         f = ttk.Frame(nb, padding=12)
@@ -538,7 +538,7 @@ class App:
         self.worker(go)
 
     def pull_export(self):
-        d = filedialog.askdirectory(title='The GTA VI folder of an xbox-save-harvest export (has export_manifest.json)')
+        d = filedialog.askdirectory(title='The game folder of an xbox-save-harvest export (has export_manifest.json)')
         if d:
             self.run('pull', harvest=d)
 

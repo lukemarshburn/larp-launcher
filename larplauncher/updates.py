@@ -175,7 +175,7 @@ def install(larp, zip_path, cand, backups_dir, log=print, running=lambda: False)
     """Install an UPDATE zip over the Larp folder. Returns the rollback backup's path."""
     larp = Path(larp)
     if running():
-        raise UpdateError('Larp is running. Quit GTA VI before updating Larp.')
+        raise UpdateError('Larp is running. Quit the game before updating Larp.')
     if not (larp / 'bin' / 'larp.exe').is_file():
         raise UpdateError('%s is not a Larp folder (no bin\\larp.exe).' % larp)
     before = installed(larp)
@@ -244,7 +244,7 @@ def rollback(larp, backup_zip, log=print, running=lambda: False):
     """Put back the files a Larp update replaced, and remove the files it added."""
     larp = Path(larp).resolve()
     if running():
-        raise UpdateError('Larp is running. Quit GTA VI first.')
+        raise UpdateError('Larp is running. Quit the game first.')
     with zipfile.ZipFile(backup_zip) as bz:
         info = json.loads(bz.read('rollback.json'))
         if info.get('kind') != 'larp-update-rollback':
@@ -286,7 +286,7 @@ def update_now(larp, gpu, prerelease, downloads_dir, backups_dir, log=print, run
         return None
     cand = res['latest']
     if running():
-        raise UpdateError('Larp is running. Quit GTA VI before updating Larp.')
+        raise UpdateError('Larp is running. Quit the game before updating Larp.')
     log('Downloading Larp %s (%s, %.1f MB)...' % (cand['tag'], cand['asset'], cand['size'] / 1e6))
     last = [0]
 

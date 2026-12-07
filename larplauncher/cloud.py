@@ -1,7 +1,7 @@
 # Larp Launcher - GNU GPL v3; see LICENSE.
 # The Connected Storage calls (list, manifest, atom download, lock, block upload, commit, savedgames update) follow
 # Save Garage's engine/xbox_cloud/storage.py and uploads.py by LotteWS (GPL-3.0), which players tested on Xbox Series.
-"""GTA VI's Xbox Connected Storage: read every save container, and replace the files of existing ones."""
+"""The game's Xbox Connected Storage: read every save container, and replace the files of existing ones."""
 import base64
 import json
 import re
@@ -14,8 +14,8 @@ import uuid
 from datetime import datetime, timezone
 from urllib.parse import quote, urlencode, urlsplit, urlunsplit
 
-GTA6_TITLE_ID = '2035456122'          # 0x7952987A
-GTA6_SCID_SUFFIX = '7952987a'
+TITLE_ID = '2035456122'          # 0x7952987A
+SCID_SUFFIX = '7952987a'
 STORAGE = 'https://titlestorage.xboxlive.com'
 CONTRACT = '107'
 
@@ -67,7 +67,7 @@ def now_iso():
 
 
 def discover(broker):
-    """GTA VI's entry in the signed-in account's Title Hub history: {'scid', 'pfn', 'name'}."""
+    """The game's entry in the signed-in account's Title Hub history: {'scid', 'pfn', 'name'}."""
     url = 'https://titlehub.xboxlive.com/users/xuid(%s)/titles/titlehistory/decoration/scid,image,detail' % broker.xuid
     token = None
     for _ in range(200):
@@ -81,16 +81,16 @@ def discover(broker):
             raise CloudError('Looking up your games returned HTTP %s.' % r['status'])
         p = json.loads(base64.b64decode(r['body_base64']))
         for t in p.get('titles') or []:
-            if isinstance(t, dict) and str(t.get('titleId', '')) == GTA6_TITLE_ID:
+            if isinstance(t, dict) and str(t.get('titleId', '')) == TITLE_ID:
                 scid = str(t.get('serviceConfigId') or t.get('scid') or '').lower()
                 pfn = str(t.get('pfn') or t.get('packageFamilyName') or '')
-                if not scid.endswith(GTA6_SCID_SUFFIX) or not pfn:
-                    raise CloudError('GTA VI is in your history but Xbox gave no cloud storage details for it.')
-                return {'scid': str(uuid.UUID(scid)), 'pfn': pfn, 'name': str(t.get('name') or 'GTA VI')}
+                if not scid.endswith(SCID_SUFFIX) or not pfn:
+                    raise CloudError('The game is in your history but Xbox gave no cloud storage details for it.')
+                return {'scid': str(uuid.UUID(scid)), 'pfn': pfn, 'name': str(t.get('name') or 'the game')}
         token = (p.get('pagingInfo') or {}).get('continuationToken') or p.get('continuationToken')
         if not token:
             break
-    raise CloudError('GTA VI is not in this Xbox account\'s game history. Play it on the Xbox once with this account.')
+    raise CloudError('The game is not in this Xbox account\'s game history. Play it on the Xbox once with this account.')
 
 
 def atoms_of(manifest):
@@ -118,8 +118,8 @@ class Storage:
     def __init__(self, broker, scid, pfn, send_direct=direct, writable=False):
         """writable=False (the default) refuses every request but GET before it is sent: locks, uploads and
         updates can only happen on a connection opened writable, which testing mode never does."""
-        if not scid.lower().endswith(GTA6_SCID_SUFFIX):
-            raise CloudError('Only GTA VI cloud storage is used.')
+        if not scid.lower().endswith(SCID_SUFFIX):
+            raise CloudError('Only the game\'s own cloud storage is used.')
         self.broker, self.scid, self.pfn, self.direct = broker, scid.lower(), pfn, send_direct
         self.writable = writable
         self.root = '%s/connectedstorage/users/xuid(%s)/scids/%s' % (STORAGE, broker.xuid, self.scid)

@@ -1,6 +1,6 @@
 # Larp Launcher - GNU GPL v3; see LICENSE.
-# The ASAV header offsets follow Save Garage's engine/xboxsave.py (NotHGM, GPL-3.0; ported from Noamb15's
-# gta6-ps5-to-victory, MIT). Only the unencrypted header is read: no keys are needed.
+# The ASAV header offsets follow Save Garage's engine/xboxsave.py (NotHGM, GPL-3.0; ported from a PS5-to-Xbox
+# save converter by Noamb15, MIT). Only the unencrypted header is read: no keys are needed.
 """When a story save was made, and what it shows in the load menu, from its unencrypted ASAV header:
 
   0x000 "ASAV"   0x004 u32 version (2 on Xbox)   0x020 u64 save time (Unix seconds)

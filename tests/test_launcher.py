@@ -21,7 +21,7 @@ class LauncherTests(unittest.TestCase):
         self.larp = self.tmp / 'Larp'
         (self.larp / 'bin').mkdir(parents=True)
         shutil.copy(FIX / 'launch-v1.2.2.ps1', self.larp / 'bin' / 'launch.ps1')
-        self.game = self.tmp / 'GTA6'
+        self.game = self.tmp / 'Game'
         self.game.mkdir()
         (self.game / LA.GAME_EXE).write_bytes(b'MZ')
         # a stand-in larp.exe: records its arguments and LARP_ environment, then exits with code 7

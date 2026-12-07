@@ -78,7 +78,7 @@ class FakeBroker:
             return {'status': status, 'headers': headers or {}, 'body_base64': base64.b64encode(raw).decode()}
         if u.hostname == 'titlehub.xboxlive.com':
             return ok({'titles': [{'titleId': '1', 'name': 'Other'},
-                                  {'titleId': C.GTA6_TITLE_ID, 'name': 'Grand Theft Auto VI', 'pfn': PFN,
+                                  {'titleId': C.TITLE_ID, 'name': 'Game', 'pfn': PFN,
                                    'serviceConfigId': SCID}]})
         assert u.path.startswith(root), u.path
         assert h['x-xbl-pfn'] == PFN and h['x-xbl-contract-version'] == '107'
@@ -245,7 +245,7 @@ class SyncTests(Base):
 
     def test_harvest_export(self):
         # an export folder as xbox-save-harvest.exe writes it (export/archive.py)
-        exp = self.tmp / 'export' / 'Grand Theft Auto VI__2035456122'
+        exp = self.tmp / 'export' / 'Game__2035456122'
         (exp / 'raw_atoms').mkdir(parents=True)
         blobs = []
         for fname, c in self.cloud.containers.items():
@@ -257,7 +257,7 @@ class SyncTests(Base):
                 atoms.append({'atom_name': an, 'atom_id': aid, 'raw_relative_path': rel, 'size_bytes': len(data),
                               'sha256': L.sha(data)})
             blobs.append({'file_name': fname, 'display_name': c['displayName'], 'etag': c['etag'], 'atoms': atoms})
-        (exp / 'export_manifest.json').write_text(json.dumps({'title_id': C.GTA6_TITLE_ID, 'xuid': XUID,
+        (exp / 'export_manifest.json').write_text(json.dumps({'title_id': C.TITLE_ID, 'xuid': XUID,
                                                               'scid': SCID, 'pfn': PFN, 'blobs': blobs}))
         S.pull(self.larp, harvest=exp, log=self.log)
         self.assertEqual(self.larp_saves().containers()['SARC0002'].read()['Save Game Data'], b'MAN2' * 3000)

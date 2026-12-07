@@ -179,7 +179,7 @@ def snapshot_live(storage, include_settings):
         data = {n: storage.download(a) for n, a in atoms.items()}
         _, again, etag2 = storage.manifest(c['fileName'])
         if again != atoms or (etag and etag2 and etag != etag2):
-            raise SyncError('%s changed in the cloud while downloading. Is GTA VI running on the Xbox? Close it and retry.' % name)
+            raise SyncError('%s changed in the cloud while downloading. Is the game running on the Xbox? Close it and retry.' % name)
         out[name] = {'fileName': c['fileName'], 'displayName': c.get('displayName') or name,
                      'etag': etag or c.get('etag'), 'atoms': atoms, 'data': data}
     return out
@@ -189,8 +189,8 @@ def snapshot_harvest(folder, include_settings):
     """The same, from an export folder of ardax12's xbox-cloud-save-downloader (xbox-save-harvest.exe export)."""
     folder = Path(folder)
     m = json.loads((folder / 'export_manifest.json').read_text(encoding='utf-8'))
-    if str(m.get('title_id')) != C.GTA6_TITLE_ID:
-        raise SyncError('That export is not GTA VI (title id %s).' % m.get('title_id'))
+    if str(m.get('title_id')) != C.TITLE_ID:
+        raise SyncError('That export is for a different game (title id %s).' % m.get('title_id'))
     out = {}
     for b in m['blobs']:
         name = base_name(b['file_name'])
@@ -258,7 +258,7 @@ def pull(larp_folder, *, harvest=None, force=False, include_settings=False, log=
     skip_if_pc_newer: when any PC save is newer than the Xbox copy, pull nothing at all (not even with force) and
     return a message saying so; Play uses this so the PC save is never replaced by an older Xbox one."""
     if larp_running():
-        raise SyncError('Larp is running. Quit GTA VI on the PC first.')
+        raise SyncError('Larp is running. Quit the game on the PC first.')
     data_dir = find_data_dir(larp_folder)
     if harvest:
         log('Reading the export folder...')
@@ -266,12 +266,12 @@ def pull(larp_folder, *, harvest=None, force=False, include_settings=False, log=
     else:
         broker, storage, meta = connect() if connect else open_cloud(log)
         try:
-            log('Downloading your GTA VI cloud saves...')
+            log('Downloading your cloud saves...')
             snap = snapshot_live(storage, include_settings)
         finally:
             broker.close()
     if not snap:
-        raise SyncError('No GTA VI saves were found in the Xbox cloud for this account.')
+        raise SyncError('No saves were found in the Xbox cloud for this account.')
 
     larp = LarpSaves(data_dir, meta['scid'] or DEFAULT_SCID)
     state = State(app_dir() / 'state.json')
@@ -372,7 +372,7 @@ def push(larp_folder, *, testing=True, force=False, include_settings=False, log=
     if testing:
         raise TestingMode(TESTING_MESSAGE)
     if larp_running():
-        raise SyncError('Larp is running. Quit GTA VI on the PC first.')
+        raise SyncError('Larp is running. Quit the game on the PC first.')
     state = State(app_dir() / 'state.json')
     first = not state.data.get('containers')
     larp = LarpSaves(find_data_dir(larp_folder), state.data.get('scid') or DEFAULT_SCID)
@@ -380,7 +380,7 @@ def push(larp_folder, *, testing=True, force=False, include_settings=False, log=
         raise SyncError('This is not the Larp folder the last pull went to (%s).' % state.data.get('larpRoot'))
     local = {n: c.read() for n, c in larp.containers().items() if wanted(n, include_settings)}
     if not local:
-        raise SyncError('No GTA VI saves were found in Larp under ' + str(larp.root))
+        raise SyncError('No saves were found in Larp under ' + str(larp.root))
     known = state.data.get('containers', {})
     if not first and all(n in known and hashes(b) == known[n]['larp'] for n, b in local.items()):
         msg = 'Nothing to push: the Larp saves are the same as at the last sync.'
@@ -440,7 +440,7 @@ def push(larp_folder, *, testing=True, force=False, include_settings=False, log=
                 log('  (releasing the cloud lock failed: %s)' % e)
     finally:
         broker.close()
-    msg = 'Pushed to the Xbox cloud. Start GTA VI on the Xbox and let it sync.' if count else 'Nothing was pushed.'
+    msg = 'Pushed to the Xbox cloud. Start the game on the Xbox and let it sync.' if count else 'Nothing was pushed.'
     log(msg)
     return msg
 
@@ -462,7 +462,7 @@ def restore(larp_folder, backup, *, testing=True, force=False, log=print, connec
     restored is backed up and checked first, so a restore can be undone the same way. Asks (NeedsConfirm) first."""
     backup = Path(backup)
     if larp_running():
-        raise SyncError('Larp is running. Quit GTA VI on the PC first.')
+        raise SyncError('Larp is running. Quit the game on the PC first.')
     state = State(app_dir() / 'state.json')
     show = lambda s: log(s)    # noqa: E731
     if backup.is_file() and backup.suffix.lower() == '.zip':
