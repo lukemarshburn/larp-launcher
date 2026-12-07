@@ -44,7 +44,7 @@ class App:
         root.minsize(800, 600)
         theme.apply(root)
         theme.set_icon(root)
-        theme.Header(root, TITLE, 'VICE CITY  \u00b7  LEONIDA\nXBOX SAVE SYNC').pack(fill='x')
+        theme.Header(root, 'Larp', 'VICE CITY  \u00b7  LEONIDA\nXBOX SAVE SYNC').pack(fill='x')
 
         top = ttk.Frame(root, padding=(10, 10, 10, 0), style='Top.TFrame')
         top.pack(fill='x')

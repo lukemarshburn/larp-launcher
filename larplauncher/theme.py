@@ -126,10 +126,10 @@ SKY = ['#14082a', '#3b0f5c', '#8a1a7a', '#e0306f', '#ff7a45', '#ffb347']
 class Header(tk.Canvas):
     """Sunset over the ocean, palms on both sides, and the title in neon."""
 
-    def __init__(self, parent, title, subtitle, height=118):
+    def __init__(self, parent, title, subtitle, height=132):
         super().__init__(parent, height=height, bg=BG, highlightthickness=0, bd=0)
         self.title, self.subtitle, self.font = title, subtitle, script_font(30)
-        self.logo = image(self, 'logo.png')                  # Luke's pixel-art logo, native size (225x99)
+        self.logo = image(self, 'logo-larp.png')             # 'LARP' from Luke's pixel-art logo, 2x (382x118)
         self.bind('<Configure>', lambda e: self.draw(e.width, e.height))
 
     def draw(self, w, h):
@@ -142,7 +142,7 @@ class Header(tk.Canvas):
             i = min(int(t), n - 1)
             self.create_line(0, y, w, y, fill=_mix(SKY[i], SKY[i + 1], t - i))
         # sun with retro stripes, right of the title
-        cx, r = int(w * 0.74), int(h * 0.46)
+        cx, r = int(w * 0.80), int(h * 0.42)
         self.create_oval(cx - r, horizon - r, cx + r, horizon + r, fill='#ffcf5a', outline='')
         self.create_oval(cx - r + 6, horizon - r + 6, cx + r - 6, horizon + r - 6, fill='#ff9a4a', outline='')
         for k, y in enumerate(range(horizon - r // 2, horizon, 7)):
@@ -163,7 +163,7 @@ class Header(tk.Canvas):
         self.palm(int(w * 0.93), h, 1.05, 1)
         self.palm(int(w * 0.86), h, 0.7, -1)
         if self.logo:
-            lx = int(w * 0.19)
+            lx = int(w * 0.15)
             self.create_image(lx, (h - 3) // 2, image=self.logo, anchor='w')
             sx = lx + self.logo.width() + 14
             for i, line in enumerate(self.subtitle.split('\n')):
